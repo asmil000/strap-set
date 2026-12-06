@@ -1,0 +1,204 @@
+
+/* =====================================
+   NOT FOUND - FULL SCREEN
+===================================== */
+
+.not-found-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background: #f8f6f2;
+  color: #30271f;
+  font-family: inherit;
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+}
+
+/* BACKGROUND DECORATION */
+
+.not-found-page::before,
+.not-found-page::after {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border: 1px solid rgba(121, 88, 63, 0.12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.not-found-page::before {
+  top: -180px;
+  left: -120px;
+}
+
+.not-found-page::after {
+  bottom: -200px;
+  right: -120px;
+}
+
+/* MAIN CONTENT */
+
+.not-found-content {
+  width: 100%;
+  max-width: 650px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  padding: 50px 35px;
+}
+
+/* BRAND */
+
+.not-found-brand {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  color: #79583f;
+  margin-bottom: 35px;
+}
+
+/* 404 NUMBER */
+
+.not-found-content h1 {
+  font-size: clamp(110px, 20vw, 190px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -10px;
+  color: #30271f;
+  margin: 0 0 25px;
+}
+
+/* PAGE TITLE */
+
+.not-found-content h2 {
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin: 0 0 15px;
+  color: #30271f;
+}
+
+/* DESCRIPTION */
+
+.not-found-content > p:not(.not-found-brand) {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #81766d;
+  margin: 0 auto 30px;
+  max-width: 420px;
+}
+
+/* REQUESTED URL */
+
+.not-found-url {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 13px 22px;
+  margin-bottom: 30px;
+  border: 1px solid #e5ddd4;
+  border-radius: 6px;
+  background: #fffdf9;
+  font-size: 13px;
+  color: #81766d;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.not-found-url strong {
+  color: #79583f;
+  font-weight: 700;
+}
+
+/* BACK TO HOME BUTTON */
+
+.not-found-content button {
+  display: block;
+  margin: 0 auto;
+  min-width: 190px;
+  padding: 15px 28px;
+  border: 1px solid #30271f;
+  border-radius: 4px;
+  background: #30271f;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.not-found-content button:hover {
+  background: transparent;
+  color: #30271f;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 768px) {
+  .not-found-content {
+    padding: 35px 20px;
+  }
+
+  .not-found-brand {
+    margin-bottom: 28px;
+  }
+
+  .not-found-content h1 {
+    letter-spacing: -6px;
+  }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 480px) {
+  .not-found-page {
+    padding: 25px 15px;
+  }
+
+  .not-found-content {
+    padding: 25px 10px;
+  }
+
+  .not-found-brand {
+    font-size: 13px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+  }
+
+  .not-found-content h1 {
+    font-size: 115px;
+    letter-spacing: -6px;
+    margin-bottom: 20px;
+  }
+
+  .not-found-content h2 {
+    font-size: 25px;
+  }
+
+  .not-found-content > p:not(.not-found-brand) {
+    font-size: 14px;
+  }
+
+  .not-found-url {
+    font-size: 12px;
+    padding: 11px 14px;
+  }
+
+  .not-found-content button {
+    width: 100%;
+    max-width: 250px;
+  }
+}

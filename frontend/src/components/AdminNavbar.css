@@ -1,0 +1,82 @@
+
+/* ===== ADMIN NAVBAR ===== */
+
+.admin-topbar {
+  width: 100%;
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  padding: 14px 30px;
+  background: #ffffff;
+  border-bottom: 1px solid #eae3dc;
+  box-shadow: 0 3px 12px rgba(64, 53, 46, 0.045);
+  position: relative;
+  z-index: 10;
+}
+
+.admin-topbar-heading {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding-left: 14px;
+  border-left: 3px solid #79583f;
+}
+
+.admin-topbar-label {
+  color: #9a806b;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.2;
+}
+
+.admin-topbar-heading p {
+  margin: 0;
+  color: #30271f;
+  font-family: Arial, sans-serif;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  line-height: 1.25;
+}
+
+/* ===== HOVER ACCENT ===== */
+
+.admin-topbar-heading {
+  transition: border-color 0.2s ease;
+}
+
+.admin-topbar:hover .admin-topbar-heading {
+  border-left-color: #a77b55;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 768px) {
+  .admin-topbar {
+    min-height: 74px;
+    padding: 12px 18px;
+  }
+
+  .admin-topbar-heading p {
+    font-size: 20px;
+  }
+
+  .admin-topbar-label {
+    font-size: 9px;
+    letter-spacing: 1.7px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-topbar {
+    min-height: 68px;
+    padding: 10px 14px;
+  }
+
+  .admin-topbar-heading p {
+    font-size: 18px;
+  }
+}

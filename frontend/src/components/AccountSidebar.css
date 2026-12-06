@@ -1,0 +1,116 @@
+
+/* =====================================
+   STRAP SET - ACCOUNT SIDEBAR
+===================================== */
+
+.profile-sidebar {
+  width: 100%;
+  min-width: 0;
+  min-height: 530px;
+  height: fit-content;
+  padding: 27px 20px;
+
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(53, 37, 29, 0.04);
+
+  display: flex;
+  flex-direction: column;
+
+  /* STICKY */
+  position: sticky;
+  top: 105px;
+  align-self: start;
+  z-index: 10;
+}
+
+/* SIDEBAR HEADING */
+
+.sidebar-heading {
+  margin: 0 0 25px;
+  padding: 0 10px;
+
+  font-family: Georgia, serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+  color: #493326;
+}
+
+/* SIDEBAR MENU */
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+/* SIDEBAR ITEMS */
+
+.sidebar-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 12px 11px;
+
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+
+  color: #76675e;
+  font-size: 13px;
+  text-align: left;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.sidebar-item span {
+  width: 18px;
+  font-size: 17px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.sidebar-item:hover,
+.active-sidebar-item {
+  background: #f6f0eb;
+  color: #76543e;
+}
+
+/* LOGOUT BUTTON */
+
+.logout-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-top: auto;
+  padding: 13px 11px;
+
+  border: none;
+  border-top: 1px solid #eee8e3;
+  background: transparent;
+
+  color: #9b5b4d;
+  font-size: 13px;
+  text-align: left;
+
+  cursor: pointer;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 650px) {
+  .profile-sidebar {
+    position: static;
+    min-height: auto;
+  }
+}
+.profile-sidebar {
+  position: sticky;
+  top: 105px;
+  align-self: start;
+  height: fit-content;
+}

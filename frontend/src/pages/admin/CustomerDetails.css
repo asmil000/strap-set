@@ -1,0 +1,487 @@
+
+/* ===== GLOBAL ===== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ===== PAGE LAYOUT ===== */
+
+.admin-customer-details-layout {
+  min-height: 100vh;
+  display: flex;
+  background: #f8f6f2;
+  color: #40352d;
+  font-family: Arial, sans-serif;
+}
+
+.admin-customer-details-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== MAIN CONTENT ===== */
+
+.admin-customer-details-content {
+  flex: 1;
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 12px 18px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* ===== BACK BUTTON ===== */
+
+.customer-back-button {
+  align-self: flex-start;
+  border: 1px solid #d8c9ba;
+  background: #fff;
+  color: #75543d;
+  padding: 7px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 11px;
+  transition: 0.2s;
+  margin-bottom: 11px;
+}
+
+.customer-back-button:hover {
+  background: #f1e9e1;
+}
+
+.customer-back-button:focus-visible {
+  outline: 2px solid #79583f;
+  outline-offset: 2px;
+}
+
+/* ===== ALERT MESSAGES ===== */
+
+.details-alert {
+  padding: 9px 12px;
+  border-radius: 7px;
+  margin-bottom: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.details-alert.success {
+  background: #e2f5e8;
+  color: #218344;
+  border: 1px solid #b9e5c6;
+}
+
+.details-alert.blocked-success,
+.details-alert.error {
+  background: #fde7e7;
+  color: #c83232;
+  border: 1px solid #f3c1c1;
+}
+
+/* ===== CUSTOMER PROFILE CARD ===== */
+
+.customer-profile-card {
+  background: #fff;
+  border: 1px solid #eee7df;
+  border-radius: 9px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 11px;
+  box-shadow: 0 2px 7px rgba(70, 48, 30, 0.04);
+  min-width: 0;
+}
+
+.customer-profile-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #eee3d8;
+  color: #76543b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  flex-shrink: 0;
+}
+
+.customer-profile-main-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.customer-profile-main-info h2 {
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: 500;
+  margin: 0 0 4px;
+  color: #49382c;
+  overflow-wrap: anywhere;
+}
+
+.customer-profile-main-info p {
+  color: #8b8178;
+  font-size: 11px;
+  margin: 0 0 7px;
+  overflow-wrap: anywhere;
+}
+
+/* ===== STATUS BADGES ===== */
+
+.customer-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: capitalize;
+  min-width: 68px;
+}
+
+.customer-status.status-active {
+  background: #e2f5e8;
+  color: #218344;
+  border: 1px solid #b9e5c6;
+}
+
+.customer-status.status-blocked {
+  background: #fde7e7;
+  color: #c83232;
+  border: 1px solid #f3c1c1;
+}
+
+/* ===== BLOCK / UNBLOCK BUTTON ===== */
+
+.customer-status-action {
+  border: none;
+  border-radius: 7px;
+  padding: 9px 13px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+  flex-shrink: 0;
+}
+
+.customer-status-action.block-action {
+  background: #c83d3d;
+  color: #fff;
+}
+
+.customer-status-action.block-action:hover {
+  background: #a92e2e;
+}
+
+.customer-status-action.unblock-action {
+  background: #27864a;
+  color: #fff;
+}
+
+.customer-status-action.unblock-action:hover {
+  background: #1c6b39;
+}
+
+.customer-status-action:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ===== PERSONAL INFORMATION CARD ===== */
+
+.customer-information-card {
+  background: #fff;
+  border: 1px solid #eee7df;
+  border-radius: 9px;
+  padding: 15px;
+  margin-bottom: 11px;
+  box-shadow: 0 2px 7px rgba(70, 48, 30, 0.04);
+}
+
+.customer-information-heading {
+  margin-bottom: 14px;
+}
+
+.customer-information-heading h2 {
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #49382c;
+  margin: 0 0 4px;
+}
+
+.customer-information-heading p {
+  color: #92877d;
+  font-size: 10px;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.customer-information-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+  row-gap: 14px;
+}
+
+.customer-information-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.customer-information-item span {
+  font-size: 10px;
+  color: #92877d;
+}
+
+.customer-information-item strong {
+  font-size: 12px;
+  font-weight: 500;
+  color: #49382c;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+
+/* ===== FOOTER ===== */
+
+.admin-customers-footer {
+  margin-top: auto;
+  padding: 13px 0 3px;
+  text-align: center;
+  color: #a3978d;
+  font-size: 10px;
+}
+
+/* ===== CONFIRMATION POPUP ===== */
+
+.customer-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(35, 27, 21, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  z-index: 9999;
+}
+
+.customer-confirm-modal {
+  background: #fff;
+  width: 100%;
+  max-width: 380px;
+  padding: 21px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.16);
+}
+
+.confirm-modal-icon {
+  width: 43px;
+  height: 43px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+}
+
+.confirm-block-icon {
+  background: #fde7e7;
+  color: #c83232;
+}
+
+.confirm-unblock-icon {
+  background: #e2f5e8;
+  color: #218344;
+}
+
+.customer-confirm-modal h2 {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: #49382c;
+  margin: 0 0 8px;
+}
+
+.customer-confirm-modal p {
+  color: #81766d;
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 0 0 17px;
+  overflow-wrap: anywhere;
+}
+
+.confirm-modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+}
+
+.confirm-modal-actions button {
+  padding: 9px 15px;
+  border-radius: 7px;
+  font-size: 11px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.confirm-cancel-button {
+  background: #fff;
+  border: 1px solid #d8c9ba;
+  color: #75543d;
+}
+
+.confirm-cancel-button:hover {
+  background: #f7f2ed;
+}
+
+.confirm-action-button {
+  background: #c83d3d;
+  border: 1px solid #c83d3d;
+  color: #fff;
+}
+
+.confirm-action-button:hover {
+  background: #a92e2e;
+}
+
+.confirm-action-button.unblock-action {
+  background: #27864a;
+  border-color: #27864a;
+}
+
+.confirm-action-button.unblock-action:hover {
+  background: #1c6b39;
+}
+
+.confirm-modal-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ===== EMPTY STATE ===== */
+
+.customer-details-empty {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  background: #f8f6f2;
+  color: #49382c;
+  padding: 18px;
+  text-align: center;
+}
+
+.customer-details-empty p {
+  font-size: 13px;
+}
+
+.customer-details-empty button {
+  border: 1px solid #d8c9ba;
+  background: #fff;
+  color: #75543d;
+  padding: 8px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 1100px) {
+  .admin-customer-details-content {
+    padding: 10px 15px;
+  }
+}
+
+@media (max-width: 850px) {
+  .customer-profile-card {
+    padding: 12px;
+  }
+
+  .customer-information-card {
+    padding: 13px;
+  }
+}
+
+@media (max-width: 650px) {
+  .admin-customer-details-content {
+    padding: 9px 12px;
+  }
+
+  .customer-profile-card {
+    flex-wrap: wrap;
+  }
+
+  .customer-status-action {
+    width: 100%;
+  }
+
+  .customer-information-grid {
+    grid-template-columns: 1fr;
+    row-gap: 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .admin-customer-details-content {
+    padding: 8px 10px;
+  }
+
+  .customer-back-button {
+    margin-bottom: 9px;
+  }
+
+  .customer-profile-card {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .customer-profile-avatar {
+    width: 42px;
+    height: 42px;
+    font-size: 17px;
+  }
+
+  .customer-profile-main-info h2 {
+    font-size: 16px;
+  }
+
+  .customer-information-card {
+    padding: 13px;
+  }
+
+  .customer-information-heading h2 {
+    font-size: 15px;
+  }
+
+  .customer-confirm-modal {
+    padding: 19px 15px;
+  }
+
+  .confirm-modal-actions {
+    flex-direction: column;
+  }
+
+  .confirm-modal-actions button {
+    width: 100%;
+  }
+}

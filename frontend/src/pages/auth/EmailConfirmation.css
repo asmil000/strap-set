@@ -1,0 +1,84 @@
+
+.email-confirm-page {
+  min-height: 100vh;
+  width: 100%;
+  background: #f8f6f2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  font-family: Georgia, serif;
+}
+
+.email-confirm-card {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  padding: 42px 36px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(70, 48, 30, 0.08);
+}
+
+.email-confirm-card h1 {
+  font-size: 30px;
+  font-weight: normal;
+  letter-spacing: 2px;
+  color: #593b2b;
+  margin-bottom: 30px;
+}
+
+.email-confirm-card h2 {
+  font-size: 23px;
+  font-weight: normal;
+  color: #3f3028;
+  margin-bottom: 14px;
+}
+
+.email-confirm-card p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #76675e;
+  margin-bottom: 20px;
+}
+
+.email-display {
+  padding: 13px;
+  margin: 22px 0;
+  background: #f8f6f2;
+  border: 1px solid #e2d7ce;
+  border-radius: 7px;
+  color: #654631;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.email-confirm-card button {
+  width: 85%;
+  max-width: 300px;
+  padding: 11px;
+  margin: 8px auto;
+  display: block;
+  border: none;
+  border-radius: 7px;
+  background: #654631;
+  color: #ffffff;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.email-confirm-card button:hover {
+  background: #4d3425;
+}
+
+.email-confirm-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.email-confirm-card .email-error {
+  color: #c0392b;
+  font-size: 14px;
+}

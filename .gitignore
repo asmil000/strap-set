@@ -1,0 +1,44 @@
+﻿# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+venv/
+venv313/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Node dependencies
+node_modules/
+
+# Build files
+dist/
+dist-ssr/
+build/
+
+# Local database
+*.sqlite3
+db.sqlite3
+
+# Logs
+*.log
+logs/
+
+# Media backups
+media_backup/
+
+# Editor settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+# Cloudinary media files
+backend/media/
+
+backend/release_orders_log.txt

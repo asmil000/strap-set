@@ -1,0 +1,116 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.email-changed-success-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  background: #f8f6f2;
+  font-family: Arial, sans-serif;
+}
+
+.email-changed-success-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 45px 38px;
+  background: #ffffff;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(70, 48, 30, 0.08);
+}
+
+.email-success-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #e8f3e9;
+  color: #38764b;
+  font-size: 35px;
+  font-weight: bold;
+}
+
+.email-success-label {
+  margin: 0 0 13px;
+  color: #98765b;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.email-changed-success-card h1 {
+  margin: 0 0 15px;
+  color: #593b2b;
+  font-family: Georgia, serif;
+  font-size: 27px;
+  font-weight: normal;
+  line-height: 1.4;
+}
+
+.email-success-description {
+  margin: 0 0 25px;
+  color: #76675e;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.email-success-address {
+  padding: 16px;
+  margin-bottom: 25px;
+  background: #f8f6f2;
+  border: 1px solid #e2d7ce;
+  border-radius: 7px;
+}
+
+.email-success-address span {
+  display: block;
+  margin-bottom: 8px;
+  color: #98765b;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.email-success-address p {
+  margin: 0;
+  color: #493326;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.email-success-continue {
+  width: 100%;
+  min-height: 48px;
+  border: none;
+  border-radius: 6px;
+  background: #654631;
+  color: #ffffff;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.email-success-continue:hover {
+  background: #493326;
+}
+
+@media (max-width: 480px) {
+  .email-changed-success-card {
+    padding: 35px 23px;
+  }
+
+  .email-changed-success-card h1 {
+    font-size: 24px;
+  }
+}

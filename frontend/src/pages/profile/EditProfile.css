@@ -1,0 +1,659 @@
+
+/* =================================
+   EDIT PROFILE CONTENT
+================================= */
+
+.edit-profile-content {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.edit-profile-heading {
+  margin-bottom: 25px;
+}
+
+.edit-profile-heading h1 {
+  margin: 0 0 8px;
+  font-family: Georgia, serif;
+  font-size: 29px;
+  font-weight: normal;
+  color: #35251d;
+}
+
+.edit-profile-heading p {
+  margin: 0;
+  color: #887b72;
+  font-size: 13px;
+}
+
+/* =================================
+   MAIN CARD
+================================= */
+
+.edit-profile-card {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 30px;
+  background: #fff;
+  border: 1px solid #eee8e3;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(53, 37, 29, 0.04);
+}
+
+/* =================================
+   PROFILE IMAGE SECTION
+================================= */
+
+.edit-image-section {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 28px;
+}
+
+.edit-profile-avatar {
+  width: 82px;
+  height: 82px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #f1e8e1;
+  color: #76543e;
+  font-family: Georgia, serif;
+  font-size: 27px;
+}
+
+.edit-profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.edit-photo-details h3 {
+  margin: 0 0 7px;
+  color: #493326;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: normal;
+}
+
+.edit-photo-details p {
+  margin: 0 0 13px;
+  color: #887b72;
+  font-size: 12px;
+}
+
+.upload-image-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
+  border: 1px solid #79583f;
+  border-radius: 4px;
+  background: #fff;
+  color: #79583f;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.upload-image-button:hover {
+  background: #79583f;
+  color: #fff;
+}
+
+/* =================================
+   DIVIDER
+================================= */
+
+.edit-section-divider {
+  width: 100%;
+  height: 1px;
+  margin: 25px 0;
+  background: #eee8e3;
+}
+
+/* =================================
+   FORM HEADING
+================================= */
+
+.edit-form-heading {
+  margin-bottom: 24px;
+}
+
+.edit-form-heading h2 {
+  margin: 0 0 7px;
+  color: #493326;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: normal;
+}
+
+.edit-form-heading p {
+  margin: 0;
+  color: #887b72;
+  font-size: 12px;
+}
+
+/* =================================
+   PERSONAL INFORMATION GRID
+================================= */
+
+.edit-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 23px 25px;
+  width: 100%;
+  min-width: 0;
+}
+
+.edit-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.edit-form-field label {
+  color: #76675e;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.edit-form-field input {
+  width: 100%;
+  height: 44px;
+  box-sizing: border-box;
+  padding: 0 13px;
+  outline: none;
+  border: 1px solid #e9e1db;
+  border-radius: 4px;
+  background: #f8f6f4;
+  color: #493326;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.edit-form-field input:focus {
+  border-color: #94745c;
+  background: #fff;
+}
+
+.edit-form-field input:disabled {
+  color: #887b72;
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.edit-form-field small {
+  color: #9b8c81;
+  font-size: 10px;
+}
+
+/* =================================
+   EMAIL FIELD
+================================= */
+
+.edit-email-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.edit-email-wrapper input {
+  flex: 1;
+  min-width: 0;
+}
+
+.change-email-button {
+  flex-shrink: 0;
+  border: 1px solid #79583f;
+  background: transparent;
+  color: #79583f;
+  padding: 11px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.change-email-button:hover {
+  background: #79583f;
+  color: white;
+}
+
+/* =================================
+   ACTION BUTTONS
+================================= */
+
+.edit-profile-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 23px;
+  border-top: 1px solid #eee8e3;
+}
+
+.edit-cancel-button,
+.edit-save-button {
+  min-width: 120px;
+  height: 42px;
+  box-sizing: border-box;
+  padding: 0 18px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.edit-cancel-button {
+  border: 1px solid #d9cec5;
+  background: #fff;
+  color: #76543e;
+}
+
+.edit-cancel-button:hover {
+  background: #f6f0eb;
+}
+
+.edit-save-button {
+  border: 1px solid #79583f;
+  background: #79583f;
+  color: #fff;
+}
+
+.edit-save-button:hover {
+  background: #62452f;
+}
+
+.edit-profile-actions button:disabled,
+.change-password-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =================================
+   PROFILE ERROR
+================================= */
+
+.edit-profile-error {
+  color: #b33a32;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 15px;
+}
+
+/* =================================
+   NAVBAR PROFILE IMAGE
+================================= */
+
+.profile-initials {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 50%;
+  border: none;
+  background: #79583f;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  overflow: hidden;
+}
+
+.navbar-profile-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+/* =================================
+   CHANGE PASSWORD SECTION
+================================= */
+
+.change-password-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 23px 25px;
+  margin-top: 24px;
+  width: 100%;
+  min-width: 0;
+}
+
+.change-password-grid .edit-form-field {
+  min-width: 0;
+}
+
+.change-password-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 22px;
+}
+
+.change-password-actions .edit-save-button {
+  min-width: 190px;
+}
+
+/* =================================
+   FORGOT PASSWORD LINK
+================================= */
+
+.forgot-password-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -8px;
+  margin-bottom: 20px;
+}
+
+.forgot-password-link {
+  border: none;
+  background: transparent;
+  color: #79583f;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 5px 0;
+  transition: color 0.2s ease;
+}
+
+.forgot-password-link:hover {
+  color: #4f3525;
+  text-decoration: underline;
+}
+
+.forgot-password-link:focus-visible {
+  outline: 2px solid #79583f;
+  outline-offset: 3px;
+}
+
+/* =================================
+   PASSWORD INPUT & EYE BUTTON
+================================= */
+
+.password-input-wrapper {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.password-input-wrapper input {
+  width: 100%;
+  padding-right: 48px;
+}
+
+.password-visibility-button {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #79583f;
+  cursor: pointer;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.password-visibility-button svg {
+  display: block;
+}
+
+.password-visibility-button:hover {
+  opacity: 0.7;
+}
+
+/* =================================
+   PASSWORD REQUIREMENTS
+================================= */
+
+.password-requirements {
+  margin-top: 18px;
+  padding: 16px 18px;
+  background: #f8f6f2;
+  border: 1px solid #e8ded5;
+  border-radius: 7px;
+}
+
+.password-requirements-heading {
+  margin: 0 0 10px;
+  color: #593b2b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.password-requirements ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 15px;
+}
+
+.password-requirements li {
+  color: #887b72;
+  font-size: 12px;
+}
+
+.password-requirements li.rule-valid {
+  color: #38764b;
+}
+
+.password-match-success,
+.password-match-error {
+  margin: 12px 0;
+  font-size: 13px;
+}
+
+.password-match-success {
+  color: #38764b;
+}
+
+.password-match-error {
+  color: #b44437;
+}
+
+/* =================================
+   PASSWORD SUCCESS POPUP
+================================= */
+
+.password-success-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(35, 25, 19, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.password-success-popup {
+  width: 100%;
+  max-width: 420px;
+  box-sizing: border-box;
+  padding: 38px 30px;
+  background: #fff;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.16);
+  animation: passwordPopupIn 0.25s ease;
+}
+
+.password-success-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8f3e9;
+  color: #38764b;
+  font-size: 34px;
+  font-weight: bold;
+}
+
+.password-success-popup h2 {
+  margin: 0 0 12px;
+  color: #593b2b;
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: normal;
+  line-height: 1.4;
+}
+
+.password-success-popup p {
+  margin: 0 0 25px;
+  color: #76675e;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.password-success-popup button {
+  width: 100%;
+  min-height: 46px;
+  border: none;
+  border-radius: 6px;
+  background: #654631;
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.password-success-popup button:hover {
+  background: #493326;
+}
+
+@keyframes passwordPopupIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =================================
+   PAGE WIDTH STABILITY
+================================= */
+
+.profile-page {
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+.edit-profile-content,
+.edit-profile-card,
+.edit-form-grid,
+.change-password-grid {
+  box-sizing: border-box;
+}
+
+/* Keep scrollbar space consistent across pages */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* =================================
+   RESPONSIVE
+   Shared profile-layout/sidebar
+   remains controlled by Profile.css
+================================= */
+
+@media (max-width: 900px) {
+  .edit-profile-card {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 650px) {
+  .edit-profile-card {
+    padding: 20px;
+  }
+
+  .edit-form-grid,
+  .change-password-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .edit-profile-actions {
+    flex-direction: column-reverse;
+  }
+
+  .edit-cancel-button,
+  .edit-save-button {
+    width: 100%;
+  }
+
+  .change-password-actions {
+    justify-content: stretch;
+  }
+
+  .change-password-actions .edit-save-button {
+    width: 100%;
+  }
+
+  .edit-email-wrapper {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .change-email-button {
+    width: fit-content;
+  }
+
+  .password-requirements ul {
+    grid-template-columns: 1fr;
+  }
+
+  .password-success-popup {
+    padding: 32px 22px;
+  }
+
+  .password-success-popup h2 {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 480px) {
+  .edit-image-section {
+    gap: 14px;
+  }
+
+  .edit-profile-avatar {
+    width: 70px;
+    height: 70px;
+  }
+
+  .edit-profile-heading h1 {
+    font-size: 25px;
+  }
+}

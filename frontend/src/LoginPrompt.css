@@ -1,0 +1,70 @@
+.login-prompt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(30, 23, 19, 0.65);
+  backdrop-filter: blur(3px);
+}
+
+.login-prompt-modal {
+  width: 100%;
+  max-width: 420px;
+  padding: 38px 32px;
+  text-align: center;
+  background: #f8f6f2;
+  border-radius: 12px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+}
+
+.login-prompt-icon {
+  font-size: 38px;
+  color: #79583f;
+  margin-bottom: 12px;
+}
+
+.login-prompt-modal h2 {
+  color: #30271f;
+  font-size: 24px;
+  margin: 0 0 12px;
+}
+
+.login-prompt-modal p {
+  color: #74665c;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.login-prompt-modal button {
+  width: 100%;
+  padding: 13px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-prompt-login {
+  border: 1px solid #30271f;
+  background: #30271f;
+  color: #fff;
+}
+
+.login-prompt-continue {
+  margin-top: 10px;
+  border: 1px solid #79583f;
+  background: transparent;
+  color: #79583f;
+}
+
+.login-prompt-login:hover {
+  background: #79583f;
+}
+
+.login-prompt-continue:hover {
+  background: #eee8e0;
+}

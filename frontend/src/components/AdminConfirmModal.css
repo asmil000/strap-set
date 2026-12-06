@@ -1,0 +1,127 @@
+.admin-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(30, 24, 19, 0.55);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.admin-confirm-modal {
+  width: 100%;
+  max-width: 420px;
+  padding: 32px;
+  border-radius: 14px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
+  animation: adminConfirmAppear 0.2s ease;
+}
+
+.admin-confirm-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #f3e9df;
+  color: #79583f;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.admin-confirm-icon.danger {
+  background: #fce9e7;
+  color: #b64035;
+}
+
+.admin-confirm-modal h2 {
+  margin: 0 0 10px;
+  color: #30271f;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.admin-confirm-modal p {
+  margin: 0;
+  color: #766b61;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.admin-confirm-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.admin-confirm-actions button {
+  min-width: 115px;
+  padding: 11px 18px;
+  border: none;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.admin-confirm-cancel {
+  background: #f1eee9;
+  color: #51463c;
+}
+
+.admin-confirm-cancel:hover {
+  background: #e7e1d9;
+}
+
+.admin-confirm-submit {
+  background: #79583f;
+  color: #fff;
+}
+
+.admin-confirm-submit:hover {
+  background: #60432f;
+}
+
+.admin-confirm-submit.danger {
+  background: #b64035;
+}
+
+.admin-confirm-submit.danger:hover {
+  background: #963329;
+}
+
+.admin-confirm-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@keyframes adminConfirmAppear {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-confirm-modal {
+    padding: 25px 20px;
+  }
+
+  .admin-confirm-actions button {
+    min-width: 0;
+    flex: 1;
+  }
+}

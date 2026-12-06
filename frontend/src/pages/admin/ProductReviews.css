@@ -1,0 +1,297 @@
+
+/* =====================================
+   PRODUCT REVIEWS PAGE
+===================================== */
+
+.product-review-table {
+  width: 100%;
+  min-width: 1250px;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.product-review-table th,
+.product-review-table td {
+  vertical-align: middle;
+  padding: 14px 12px;
+  text-align: left;
+}
+
+/* COLUMN WIDTHS */
+
+.product-review-table th:nth-child(1),
+.product-review-table td:nth-child(1) {
+  width: 17%;
+}
+
+.product-review-table th:nth-child(2),
+.product-review-table td:nth-child(2) {
+  width: 15%;
+}
+
+.product-review-table th:nth-child(3),
+.product-review-table td:nth-child(3) {
+  width: 13%;
+}
+
+.product-review-table th:nth-child(4),
+.product-review-table td:nth-child(4) {
+  width: 25%;
+}
+
+.product-review-table th:nth-child(5),
+.product-review-table td:nth-child(5) {
+  width: 10%;
+}
+
+.product-review-table th:nth-child(6),
+.product-review-table td:nth-child(6) {
+  width: 9%;
+}
+
+.product-review-table th:nth-child(7),
+.product-review-table td:nth-child(7) {
+  width: 11%;
+}
+
+/* =====================================
+   CUSTOMER
+===================================== */
+
+.product-review-table td:first-child strong {
+  display: block;
+  color: #30271f;
+  font-size: 11px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* =====================================
+   PRODUCT
+===================================== */
+
+.review-product-name {
+  display: block;
+  color: #30271f;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* =====================================
+   RATING
+===================================== */
+
+.review-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: #c28a32;
+  font-size: 13px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.review-rating-number {
+  margin-left: 4px;
+  color: #796b5d;
+  font-size: 10px;
+  letter-spacing: 0;
+}
+
+/* =====================================
+   REVIEW CONTENT
+===================================== */
+
+.review-content-cell {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.review-content-cell strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #30271f;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.review-content-cell p {
+  margin: 0;
+  color: #796f66;
+  font-size: 11px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+/* =====================================
+   DATE
+===================================== */
+
+.product-review-table td:nth-child(5) {
+  color: #796f66;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* =====================================
+   STATUS FILTER
+===================================== */
+
+.review-status-filter {
+  min-width: 145px;
+  padding: 9px 11px;
+  border: 1px solid #e5ddd4;
+  border-radius: 6px;
+  background: #fff;
+  color: #30271f;
+  font-size: 11px;
+  outline: none;
+  cursor: pointer;
+}
+
+.review-status-filter:focus {
+  border-color: #79583f;
+}
+
+/* =====================================
+   STATUS BADGES
+===================================== */
+
+.review-status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 58px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.review-status-badge.approved {
+  background: #e4f3e8;
+  color: #287443;
+}
+
+.review-status-badge.hidden {
+  background: #fce8e6;
+  color: #b33d35;
+}
+
+/* =====================================
+   ACTION BUTTONS
+===================================== */
+
+.review-action-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.review-action-buttons button {
+  min-width: 48px;
+  padding: 7px 9px;
+  border: none;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+  white-space: nowrap;
+}
+
+.review-action-buttons button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Hide / Unhide */
+
+.review-approve-button {
+  background: #e4f3e8;
+  color: #287443;
+}
+
+.review-approve-button:hover {
+  background: #cce9d4;
+}
+
+.review-reject-button {
+  background: #fce8e6;
+  color: #b33d35;
+}
+
+.review-reject-button:hover {
+  background: #f7d4d1;
+}
+
+/* =====================================
+   SUCCESS MESSAGE
+===================================== */
+
+.review-success-message {
+  margin: 10px 0;
+  padding: 9px 12px;
+  border: 1px solid #cce9d4;
+  border-radius: 6px;
+  background: #eaf6ed;
+  color: #287443;
+  font-size: 11px;
+}
+
+/* =====================================
+   TABLE SCROLLBAR
+===================================== */
+
+.customer-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #a58b75 #f1ece6;
+}
+
+.customer-table-wrapper::-webkit-scrollbar {
+  height: 6px;
+}
+
+.customer-table-wrapper::-webkit-scrollbar-track {
+  background: #f1ece6;
+  border-radius: 10px;
+}
+
+.customer-table-wrapper::-webkit-scrollbar-thumb {
+  background: #a58b75;
+  border-radius: 10px;
+}
+
+.customer-table-wrapper::-webkit-scrollbar-thumb:hover {
+  background: #79583f;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+  .product-review-table {
+    min-width: 1250px;
+  }
+
+  .review-status-filter {
+    width: 100%;
+  }
+
+  .review-action-buttons {
+    flex-wrap: nowrap;
+  }
+}

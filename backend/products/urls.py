@@ -1,0 +1,144 @@
+from django.urls import path
+from products.views import (
+    AdminCategoryDeleteView,
+    AdminCategoryDetailView,
+    AdminCategoryListCreateView,
+    AdminProductDeleteView,
+    AdminProductDetailView,
+    AdminProductImageDetailView,
+    AdminProductImageListCreateView,
+    AdminProductListCreateView,
+    AdminProductVariantDeleteView,
+    AdminProductVariantDetailView,
+    AdminProductVariantListCreateView,
+    CollectionDetailView,
+    CollectionListCreateView,
+    CustomerCategoryListView,
+    CustomerCollectionListView,
+    CustomerProductDetailView,
+    CustomerProductListView,
+    CustomerProductVariantListView,
+    AdminInventoryMovementListView,
+    CustomerProductReviewListCreateView,
+    AdminProductReviewListView,
+AdminProductReviewModerationView,
+CustomerReviewEligibilityView,
+)
+
+urlpatterns = [
+    path(
+        "admin/categories/",
+        AdminCategoryListCreateView.as_view(),
+        name="admin-categories"
+    ),
+    path(
+        "admin/categories/<int:pk>/",
+        AdminCategoryDetailView.as_view(),
+        name="admin-category-detail"
+    ),
+    path(
+        "admin/categories/<int:pk>/delete/",
+        AdminCategoryDeleteView.as_view(),
+        name="admin-category-delete"
+    ),
+    path(
+        "admin/products/",
+        AdminProductListCreateView.as_view(),
+        name="admin-products"
+    ),
+    path(
+        "admin/products/<int:pk>/",
+        AdminProductDetailView.as_view(),
+        name="admin-product-detail"
+    ),
+    path(
+        "admin/products/<int:pk>/delete/",
+        AdminProductDeleteView.as_view(),
+        name="admin-product-delete"
+    ),
+    path(
+        "admin/products/<int:product_id>/variants/",
+        AdminProductVariantListCreateView.as_view(),
+        name="admin-product-variants",
+    ),
+    path(
+        "admin/products/<int:product_id>/variants/<int:pk>/",
+        AdminProductVariantDetailView.as_view(),
+        name="admin-product-variant-detail",
+    ),
+    path(
+        "admin/products/<int:product_id>/variants/<int:pk>/delete/",
+        AdminProductVariantDeleteView.as_view(),
+        name="admin-product-variant-delete",
+    ),
+    path(
+        "customer/products/",
+        CustomerProductListView.as_view(),
+        name="customer-products"
+    ),
+    path(
+        "customer/products/<int:pk>/",
+        CustomerProductDetailView.as_view(),
+        name="customer-product-detail"
+    ),
+    path(
+        "customer/products/<int:product_id>/variants/",
+        CustomerProductVariantListView.as_view(),
+        name="customer-product-variants"
+    ),
+    path(
+        "admin/collections/",
+        CollectionListCreateView.as_view(),
+        name="admin-collections"
+    ),
+    path(
+        "admin/collections/<int:pk>/",
+        CollectionDetailView.as_view(),
+        name="admin-collection-detail"
+    ),
+    path(
+        "customer/collections/",
+        CustomerCollectionListView.as_view(),
+        name="customer-collections"
+    ),
+    path(
+        "customer/categories/",
+        CustomerCategoryListView.as_view(),
+        name="customer-categories"
+    ),
+    path(
+        "admin/product-images/",
+        AdminProductImageListCreateView.as_view(),
+        name="admin-product-images"
+    ),
+    path(
+        "admin/product-images/<int:pk>/",
+        AdminProductImageDetailView.as_view(),
+        name="admin-product-image-detail"
+    ),
+    path(
+    "admin/inventory/movements/",
+    AdminInventoryMovementListView.as_view(),
+    name="admin-inventory-movements"
+),
+path(
+    "customer/products/<int:product_id>/reviews/",
+    CustomerProductReviewListCreateView.as_view(),
+    name="customer-product-reviews"
+),
+path(
+    "admin/product-reviews/",
+    AdminProductReviewListView.as_view(),
+    name="admin-product-reviews"
+),
+path(
+    "admin/product-reviews/<int:pk>/moderate/",
+    AdminProductReviewModerationView.as_view(),
+    name="admin-product-review-moderate"
+),
+path(
+    "customer/products/<int:product_id>/review-eligibility/",
+    CustomerReviewEligibilityView.as_view(),
+    name="customer-review-eligibility"
+),
+]

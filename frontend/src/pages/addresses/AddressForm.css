@@ -1,0 +1,393 @@
+
+/* ======================================
+   STRAP SET - COMPACT PREMIUM ADDRESS FORM
+====================================== */
+
+.address-form {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 26px 30px;
+  background: #fff;
+  border: 1px solid #e9e0d7;
+  border-radius: 5px;
+  box-shadow: 0 5px 20px rgba(67, 46, 30, 0.05);
+  color: #40332a;
+  font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+
+.address-form-heading {
+  margin-bottom: 22px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid #eee7df;
+}
+
+.address-form-eyebrow {
+  color: #96765d;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.address-form-heading h2 {
+  margin: 8px 0 6px;
+  color: #38291f;
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: -0.4px;
+}
+
+.address-form-heading p {
+  margin: 0;
+  color: #81746a;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* SECTIONS */
+
+.address-form-section {
+  margin-bottom: 22px;
+}
+
+.address-form-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.address-form-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border: 1px solid #e5d7c9;
+  border-radius: 50%;
+  background: #f8f3ed;
+  color: #79583f;
+  font-family: Georgia, serif;
+  font-size: 13px;
+}
+
+.address-form-section-heading h3 {
+  margin: 0 0 4px;
+  color: #49372a;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.address-form-section-heading p {
+  margin: 0;
+  color: #8b7e73;
+  font-size: 11px;
+}
+
+/* GRID */
+
+.address-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px 18px;
+}
+
+.address-field {
+  min-width: 0;
+}
+
+.address-field-full {
+  grid-column: 1 / -1;
+}
+
+/* LABELS */
+
+.address-field label {
+  display: block;
+  margin-bottom: 6px;
+  color: #514237;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.address-field label span {
+  color: #a1968c;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+/* INPUTS */
+
+.address-field input,
+.address-field select {
+  display: block;
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #e2d9d0;
+  border-radius: 3px;
+  background: #fdfcfb;
+  color: #3f3026;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  opacity: 1;
+  outline: none;
+  transition: border-color 0.2s ease,
+              box-shadow 0.2s ease,
+              background 0.2s ease;
+}
+
+.address-field input::placeholder {
+  color: #aaa097;
+  opacity: 1;
+}
+
+.address-field input:hover,
+.address-field select:hover {
+  border-color: #c9b7a5;
+}
+
+.address-field input:focus,
+.address-field select:focus {
+  border-color: #79583f;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(121, 88, 63, 0.08);
+}
+
+/* DEFAULT ADDRESS */
+
+.address-default-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin: 3px 0 20px;
+  padding: 13px 15px;
+  border: 1px solid #e9dfd5;
+  border-radius: 4px;
+  background: #faf7f3;
+  cursor: pointer;
+}
+
+.address-default-option input {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin: 2px 0 0;
+  accent-color: #79583f;
+  cursor: pointer;
+}
+
+.address-default-option span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.address-default-option strong {
+  color: #49372a;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.address-default-option small {
+  color: #887a6f;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* BUTTONS */
+
+.address-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 17px;
+  border-top: 1px solid #eee7df;
+}
+
+.address-form-actions button {
+  min-width: 125px;
+  height: 41px;
+  padding: 0 17px;
+  border: 1px solid #79583f;
+  border-radius: 3px;
+  background: #79583f;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.address-form-actions button:hover {
+  background: #5e422f;
+  border-color: #5e422f;
+  transform: translateY(-1px);
+}
+
+.address-form-actions .address-cancel-button {
+  background: #fff;
+  color: #79583f;
+}
+
+.address-form-actions .address-cancel-button:hover {
+  background: #f7f2ed;
+  color: #5e422f;
+}
+
+.address-form-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ERROR */
+
+.address-form .addresses-error {
+  margin: 0 0 14px;
+  padding: 10px 13px;
+  border: 1px solid #f0d5d0;
+  border-radius: 3px;
+  background: #fff4f2;
+  color: #a33c32;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.address-field-error {
+  display: block;
+  margin-top: 5px;
+  color: #b33b32;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.address-field input[aria-invalid="true"] {
+  border-color: #b33b32;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+  .address-form {
+    padding: 21px 16px;
+  }
+
+  .address-form-heading {
+    margin-bottom: 19px;
+    padding-bottom: 15px;
+  }
+
+  .address-form-heading h2 {
+    font-size: 23px;
+  }
+
+  .address-form-section {
+    margin-bottom: 19px;
+  }
+
+  .address-form-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .address-field-full {
+    grid-column: auto;
+  }
+
+  .address-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .address-form-actions button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .address-form {
+    padding: 18px 12px;
+  }
+
+  .address-form-heading h2 {
+    font-size: 21px;
+  }
+}
+
+
+/* ======================================
+   ADDRESS FORM - LAYOUT FIX
+====================================== */
+
+.address-form {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 100%;
+  max-width: 100%;
+  gap: 0;
+}
+
+.address-form > * {
+  width: 100%;
+  min-width: 0;
+}
+
+.address-form-heading {
+  display: block;
+  margin-bottom: 22px;
+}
+
+.address-form-section {
+  display: block;
+  width: 100%;
+  margin-bottom: 22px;
+}
+
+.address-form-section-heading {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.address-form-grid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px 18px;
+}
+
+.address-field {
+  width: 100%;
+  min-width: 0;
+}
+
+.address-field-full {
+  grid-column: 1 / -1;
+}
+
+.address-default-option {
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.address-form-actions {
+  width: 100%;
+}
+
+@media (max-width: 650px) {
+  .address-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .address-field-full {
+    grid-column: auto;
+  }
+}

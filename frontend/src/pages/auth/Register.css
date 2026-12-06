@@ -1,0 +1,345 @@
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+}
+
+.register-page {
+  min-height: 100vh;
+  width: 100%;
+  background: #fbf9f8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 16px;
+}
+
+.register-container {
+  width: 100%;
+  max-width: 408px;
+}
+
+/* Brand */
+
+.brand {
+  text-align: center;
+  margin-bottom: 31px;
+}
+
+.brand-name {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  color: #171514;
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: 6px;
+}
+
+.belt-icon {
+  width: 21px;
+  height: 21px;
+  color: #754e35;
+}
+
+.brand p {
+  color: #89817c;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  margin-top: 5px;
+}
+
+/* Registration Card */
+
+.register-card {
+  background: #ffffff;
+  padding: 39px 37px;
+  border-radius: 9px;
+  box-shadow: 0 12px 35px rgba(65, 45, 32, 0.07);
+}
+
+/* Heading */
+
+.register-heading {
+  text-align: center;
+  margin-bottom: 31px;
+}
+
+.register-heading h2 {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: 400;
+  color: #191715;
+  margin: 0 0 12px;
+}
+
+.register-heading p {
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: #77716d;
+  margin: 0;
+}
+
+/* Form Fields */
+
+.form-group {
+  margin-bottom: 19px;
+}
+
+.form-group label {
+  display: block;
+  color: #62534a;
+  font-family: Georgia, serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.4px;
+  margin-bottom: 7px;
+}
+
+.form-group input {
+  width: 100%;
+  height: 38px;
+  padding: 0 13px;
+  background: #f5f2f1;
+  border: none;
+  border-radius: 4px;
+  outline: none;
+  color: #493b32;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.form-group input::placeholder {
+  color: #97877e;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.form-group input:focus {
+  box-shadow: 0 0 0 1px #805a40;
+}
+
+
+
+/* Password */
+
+.password-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  width: 100%;
+  height: 38px;
+  padding: 0 45px 0 13px;
+}
+
+/* Show / Hide Password */
+
+.password-toggle {
+  position: absolute;
+  right: 8px;
+  top: 0;
+  width: 30px;
+  height: 38px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: #77716d;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.password-toggle svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.password-toggle:hover {
+  background: #eee7df;
+  color: #754e35;
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid #754e35;
+  outline-offset: 2px;
+}
+
+
+
+/* Terms and Privacy */
+
+.terms {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 23px 0 29px;
+  color: #5e5148;
+  font-family: Georgia, serif;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.terms input {
+  width: 15px;
+  height: 15px;
+  accent-color: #754e35;
+  cursor: pointer;
+}
+
+.terms a {
+  color: #80563b;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.terms a:hover {
+  text-decoration: underline;
+}
+
+/* Create Account Button */
+
+.register-button {
+  width: 100%;
+  height: 42px;
+  border: none;
+  border-radius: 4px;
+  background: #754e35;
+  color: white;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.register-button:hover {
+  background: #60402d;
+}
+
+.register-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Sign In */
+
+.signin-text {
+  text-align: center;
+  margin: 30px 0 0;
+  font-family: Georgia, serif;
+  font-size: 11px;
+  font-weight: 400;
+  color: #77716d;
+}
+
+.signin-text button {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #80563b;
+  font-family: Georgia, serif;
+  font-size: 11px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.signin-text button:hover {
+  text-decoration: underline;
+}
+
+/* Messages */
+
+.register-message {
+  color: #287a42;
+  font-size: 12px;
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+
+.register-error {
+  color: #b33a32;
+  font-size: 12px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 480px) {
+  .register-card {
+    padding: 32px 24px;
+  }
+
+  .brand-name {
+    font-size: 25px;
+  }
+
+  .register-container {
+    max-width: 408px;
+  }
+}
+
+/* Phone Input */
+
+.PhoneInput {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #d8d0c7;
+  border-radius: 6px;
+  padding: 0 12px;
+  min-height: 48px;
+  background: white;
+}
+
+.PhoneInputCountry {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 10px;
+  border-right: 1px solid #d8d0c7;
+}
+
+.PhoneInputCountrySelect {
+  cursor: pointer;
+}
+
+.PhoneInputInput {
+  flex: 1;
+  min-width: 0;
+  border: none !important;
+  outline: none;
+  padding: 10px 0 !important;
+  background: transparent;
+  font: inherit;
+}

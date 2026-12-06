@@ -1,0 +1,387 @@
+
+/* =================================
+   GLOBAL
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+/* =================================
+   CHANGE EMAIL PAGE
+================================= */
+
+.change-email-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  background: #f8f6f2;
+  font-family: Arial, sans-serif;
+}
+
+.change-email-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 42px 38px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(70, 48, 30, 0.08);
+}
+
+/* TOP LABEL */
+
+.change-email-label {
+  margin: 0 0 14px;
+  color: #98765b;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+/* HEADING */
+
+.change-email-card h2 {
+  margin: 0 0 14px;
+  color: #593b2b;
+  font-family: Georgia, serif;
+  font-size: 28px;
+  font-weight: normal;
+}
+
+/* DESCRIPTION */
+
+.change-email-description {
+  margin: 0 0 28px;
+  color: #76675e;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* CURRENT EMAIL BOX */
+
+.current-email-box {
+  margin-bottom: 24px;
+  padding: 15px;
+  background: #f8f6f2;
+  border: 1px solid #e2d7ce;
+  border-radius: 7px;
+}
+
+.current-email-box label {
+  display: block;
+  margin: 0 0 8px;
+  color: #98765b;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.current-email-box p {
+  margin: 0;
+  color: #493326;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* FORM LABELS */
+
+.change-email-card form > label {
+  display: block;
+  margin: 18px 0 9px;
+  color: #493326;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* INPUT */
+
+.change-email-card input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid #d8c9bd;
+  border-radius: 6px;
+  background: #fffdfb;
+  color: #493326;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.change-email-card input:focus {
+  border-color: #76513b;
+  box-shadow: 0 0 0 2px rgba(118, 81, 59, 0.10);
+}
+
+.change-email-card input::placeholder {
+  color: #aaa09a;
+}
+
+/* ERROR MESSAGE */
+
+.change-email-error {
+  margin: 12px 0 0;
+  color: #c0392b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* SUCCESS MESSAGE */
+
+.change-email-success {
+  margin: 12px 0 0;
+  color: #287a45;
+  font-size: 13px;
+}
+
+/* SEND OTP BUTTON */
+
+.send-email-otp-button {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 25px;
+  border: none;
+  border-radius: 6px;
+  background: #654631;
+  color: #ffffff;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.send-email-otp-button:hover {
+  background: #493326;
+}
+
+.send-email-otp-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* CANCEL BUTTON */
+
+.cancel-email-button {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 12px;
+  border: 1px solid #d8c9bd;
+  border-radius: 6px;
+  background: transparent;
+  color: #654631;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.cancel-email-button:hover {
+  background: #f8f6f2;
+}
+
+/* CHANGE EMAIL MOBILE */
+
+@media (max-width: 480px) {
+  .change-email-card {
+    padding: 34px 23px;
+  }
+
+  .change-email-card h2 {
+    font-size: 25px;
+  }
+}
+
+/* =================================
+   VERIFY EMAIL CHANGE OTP PAGE
+================================= */
+
+.verify-email-change-page {
+  min-height: 100vh;
+  width: 100%;
+  background: #f8f6f2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  font-family: Georgia, serif;
+}
+
+.verify-email-change-card {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  padding: 42px 36px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(70, 48, 30, 0.08);
+}
+
+.verify-email-change-card h1 {
+  font-size: 30px;
+  font-weight: normal;
+  letter-spacing: 2px;
+  color: #593b2b;
+  margin: 0 0 30px;
+}
+
+.verify-email-change-card h2 {
+  font-size: 23px;
+  font-weight: normal;
+  color: #3f3028;
+  margin-bottom: 12px;
+}
+
+.verify-email-change-card > p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #76675e;
+  margin-bottom: 20px;
+}
+
+/* OTP INPUTS */
+
+.verify-email-change-card .otp-inputs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 28px 0;
+}
+
+.verify-email-change-card .otp-inputs input {
+  width: 46px;
+  height: 50px;
+  border: 1px solid #d8c9bd;
+  border-radius: 7px;
+  background: #fffdfb;
+  color: #493326;
+  font-size: 21px;
+  font-family: Georgia, serif;
+  text-align: center;
+  outline: none;
+}
+
+.verify-email-change-card .otp-inputs input:focus {
+  border-color: #76513b;
+  box-shadow: 0 0 0 2px rgba(118, 81, 59, 0.12);
+}
+
+/* OTP BUTTONS */
+
+.verify-email-change-card button {
+  width: 85%;
+  max-width: 300px;
+  padding: 11px;
+  margin: 8px auto;
+  display: block;
+  border: none;
+  border-radius: 7px;
+  background: #654631;
+  color: #ffffff;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.verify-email-change-card button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* TIMER */
+
+.verify-email-change-card .timer-section {
+  margin: 20px 0;
+}
+
+.verify-email-change-card .timer-section p,
+.verify-email-change-card .resend-section p {
+  font-size: 12px;
+  color: #76675e;
+  margin: 5px 0;
+}
+
+.verify-email-change-card .timer-section h3 {
+  font-size: 18px;
+  color: #654631;
+  margin: 5px 0;
+}
+
+.verify-email-change-card .timer-section h3.expired {
+  color: #c0392b;
+}
+
+/* EMAIL DISPLAY */
+
+.verify-email-change-card .email-display {
+  background: #f8f6f2;
+  border: 1px solid #e2d7ce;
+  padding: 11px;
+  border-radius: 7px;
+  color: #654631;
+  font-size: 14px;
+  margin: 15px 0;
+  overflow-wrap: anywhere;
+}
+
+/* OTP MESSAGES */
+
+.verify-email-change-card .error-message {
+  color: #c0392b;
+  font-size: 13px;
+}
+
+.verify-email-change-card .success-message {
+  color: #287a45;
+  font-size: 13px;
+}
+
+/* RESEND OTP */
+
+.verify-email-change-card .resend-section {
+  margin-top: 22px;
+}
+
+.verify-email-change-card .resend-timer {
+  color: #654631;
+  font-weight: bold;
+}
+
+.verify-email-change-card .resend-button {
+  width: auto;
+  min-width: 130px;
+  background: transparent;
+  color: #654631;
+  border: 1px solid #654631;
+}
+
+/* BACK BUTTON */
+
+.verify-email-change-card .back-button {
+  background: transparent;
+  color: #654631;
+  border: 1px solid #d8c9bd;
+}
+
+/* OTP MOBILE */
+
+@media (max-width: 480px) {
+  .verify-email-change-card {
+    padding: 34px 20px;
+  }
+
+  .verify-email-change-card .otp-inputs {
+    gap: 6px;
+  }
+
+  .verify-email-change-card .otp-inputs input {
+    width: 40px;
+    height: 46px;
+  }
+}
