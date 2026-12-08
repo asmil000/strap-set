@@ -14,7 +14,6 @@ from orders.views import (
     CustomerOrderInvoiceView,
     CustomerOrderCancellationCreateView,
     CustomerReturnRequestCreateView,
-    CustomerReturnRequestImageCreateView,
 )
 
 urlpatterns = [
@@ -37,13 +36,7 @@ urlpatterns = [
         CustomerReturnRequestCreateView.as_view(),
         name="customer-return-request-create"
     ),
-    path(
-        "customer/return-request-items/<int:item_id>/images/",
-        CustomerReturnRequestImageCreateView.as_view(),
-        name="customer-return-request-image-create"
-    ),
-
-    path("admin/orders/", AdminOrderListView.as_view(), name="admin-orders"),
+        path("admin/orders/", AdminOrderListView.as_view(), name="admin-orders"),
     path("admin/orders/<int:pk>/", AdminOrderDetailView.as_view(), name="admin-order-detail"),
     path("admin/orders/<int:pk>/status/", AdminOrderStatusUpdateView.as_view(), name="admin-order-status-update"),
     path("admin/orders/<int:order_id>/history/", AdminOrderStatusHistoryView.as_view(), name="admin-order-status-history"),

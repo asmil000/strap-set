@@ -4,7 +4,7 @@ from rest_framework import serializers
 from django.utils import timezone
 from accounts.models import Address, User, PendingRegistration, EmailOTP, CustomerStatusLog, AdminActivityLog, AdminProfile, AdminSettings
 from cart.models import Cart, CartItem, Wishlist, WishlistItem
-from orders.models import Order, OrderItem, OrderCancellation, ReturnRequest, ReturnRequestItem, ReturnRequestImage, Shipment, TrackingEvent, OrderStatusHistory
+from orders.models import Order, OrderItem, OrderCancellation, ReturnRequest, ReturnRequestItem, Shipment, TrackingEvent, OrderStatusHistory
 from payments.models import Payment, Refund, Wallet, WalletTransaction
 from products.models import Category, Product, ProductImage, Collection, ProductVariant, ProductReview, InventoryMovement
 from promotions.models import Coupon, Offer

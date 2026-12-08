@@ -154,7 +154,7 @@ class CustomerRazorpayOrderCreateView(APIView):
                 razorpay_order_id=razorpay_order["id"],
                 payment_reference=razorpay_order["id"],
                 amount=order.total_amount,
-                status=Payment.TransactionStatus.PENDING
+                status=Payment.TransactionStatus.INITIATED
             )
 
             return Response(

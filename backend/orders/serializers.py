@@ -4,7 +4,7 @@ from rest_framework import serializers
 from django.utils import timezone
 from accounts.models import Address, User, PendingRegistration, EmailOTP, CustomerStatusLog, AdminActivityLog, AdminProfile, AdminSettings
 from cart.models import Cart, CartItem, Wishlist, WishlistItem
-from orders.models import Order, OrderItem, OrderCancellation, ReturnRequest, ReturnRequestItem, ReturnRequestImage, Shipment, TrackingEvent, OrderStatusHistory,OrderCancellationItem
+from orders.models import Order, OrderItem, OrderCancellation, ReturnRequest, ReturnRequestItem, Shipment, TrackingEvent, OrderStatusHistory,OrderCancellationItem
 from payments.models import Payment, Refund, Wallet, WalletTransaction
 from products.models import Category, Product, ProductImage, Collection, ProductVariant, ProductReview, InventoryMovement
 from promotions.models import Coupon, Offer
@@ -245,7 +245,7 @@ class OrderCancellationSerializer(serializers.ModelSerializer):
         ]
 
         read_only_fields = fields
-        
+
 class CustomerCancellationItemCreateSerializer(serializers.Serializer):
 
     order_item = serializers.IntegerField(min_value=1)
@@ -282,52 +282,9 @@ class CustomerCancellationRequestSerializer(serializers.Serializer):
         return items
 
 
-class ReturnRequestImageSerializer(serializers.ModelSerializer):
-
-    MAX_IMAGE_SIZE = 5 * 1024 * 1024
-
-    ALLOWED_CONTENT_TYPES = [
-        "image/jpeg",
-        "image/png",
-        "image/webp",
-    ]
-
-    def validate_image(self, image):
-
-        if image.size > self.MAX_IMAGE_SIZE:
-            raise serializers.ValidationError(
-                "Image size cannot exceed 5 MB."
-            )
-
-        content_type = getattr(image, "content_type", None)
-
-        if content_type not in self.ALLOWED_CONTENT_TYPES:
-            raise serializers.ValidationError(
-                "Only JPG, PNG and WebP images are allowed."
-            )
-
-        return image
-
-    class Meta:
-        model = ReturnRequestImage
-        fields = [
-            "id",
-            "image",
-            "uploaded_at",
-        ]
-
-        read_only_fields = [
-            "id",
-            "uploaded_at",
-        ]
 
 
 class ReturnRequestItemSerializer(serializers.ModelSerializer):
-
-    images = ReturnRequestImageSerializer(
-        many=True,
-        read_only=True
-    )
 
     class Meta:
         model = ReturnRequestItem

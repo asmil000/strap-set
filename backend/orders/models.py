@@ -359,26 +359,6 @@ class ReturnRequestItem(models.Model):
         db_table = 'accounts_returnrequestitem'
 
 
-class ReturnRequestImage(models.Model):
-
-    return_item = models.ForeignKey(
-        'orders.ReturnRequestItem',
-        on_delete=models.CASCADE,
-        related_name="images"
-    )
-
-    image = models.ImageField(
-        upload_to="returns/"
-    )
-
-    uploaded_at = models.DateTimeField(auto_now_add=True)
-
-    def __str__(self):
-        return f"Return Image - {self.return_item.id}"
-
-    class Meta:
-        db_table = 'accounts_returnrequestimage'
-
 
 class Shipment(models.Model):
 

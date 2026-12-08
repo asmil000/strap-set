@@ -42,3 +42,4 @@ Thumbs.db
 backend/media/
 
 backend/release_orders_log.txt
+*.dump

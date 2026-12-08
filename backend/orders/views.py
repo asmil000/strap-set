@@ -50,7 +50,7 @@ from orders.models import (
 from payments.models import Payment, Wallet, WalletTransaction,Refund
 from products.models import InventoryMovement
 from promotions.models import Coupon, CouponUsage, Offer
-from orders.serializers import OrderCancellationSerializer, CustomerCancellationRequestSerializer, CustomerReturnRequestCreateSerializer, ReturnRequestImageSerializer
+from orders.serializers import OrderCancellationSerializer, CustomerCancellationRequestSerializer, CustomerReturnRequestCreateSerializer
 from orders.serializers import OrderStatusHistorySerializer
 from products.serializers import ProductImageSerializer
 from products.models import Collection, ProductImage
@@ -3374,17 +3374,20 @@ class CustomerOrderCancellationCreateView(APIView):
                 )
 
                 if (
-                    order.status in [
-                        Order.OrderStatus.DELIVERED,
-                        Order.OrderStatus.CANCELLED,
-                        Order.OrderStatus.RETURN_REQUESTED,
-                        Order.OrderStatus.RETURNED,
-                    ]
-                    or (
-                        shipment
-                        and shipment.status == Shipment.ShipmentStatus.DELIVERED
-                    )
-                ):
+                    order.status not in [
+                    Order.OrderStatus.PENDING,
+                    Order.OrderStatus.CONFIRMED,
+                ]
+                or (
+                    shipment
+                    and shipment.status in [
+                    Shipment.ShipmentStatus.SHIPPED,
+                    Shipment.ShipmentStatus.IN_TRANSIT,
+                    Shipment.ShipmentStatus.OUT_FOR_DELIVERY,
+                    Shipment.ShipmentStatus.DELIVERED,
+                ]
+            )
+        ):
                     return Response(
                         {
                             "error": (
@@ -4099,15 +4102,18 @@ class CustomerOrderCancellationCreateView(APIView):
                         ),
                         "order_id": order.id,
                         "order_status": order.status,
-                        "cancellation": CustomerCancellationRequestSerializer(
+                        "cancellation": OrderCancellationSerializer(
                             cancellation
                         ).data,
                         "refund_amount": str(refund_amount),
                         "stock_released": order.stock_released,
                         "all_items_cancelled": all_items_cancelled
                     },
-                    status=status.HTTP_200_OK
+                    status=status.HTTP_201_CREATED
                 )
+
+        except Http404:
+            raise
 
         except Exception as error:
 
@@ -4115,7 +4121,6 @@ class CustomerOrderCancellationCreateView(APIView):
                 {"error": str(error)},
                 status=status.HTTP_400_BAD_REQUEST
             )
-
 
 
 class CustomerReturnRequestCreateView(APIView):
@@ -4289,81 +4294,6 @@ class CustomerReturnRequestCreateView(APIView):
             status=status.HTTP_201_CREATED
         )
 
-class CustomerReturnRequestImageCreateView(APIView):
-
-    permission_classes = [IsAuthenticated, IsActiveCustomer]
-
-    parser_classes = [MultiPartParser, FormParser]
-
-    def post(self, request, item_id):
-
-        try:
-            with transaction.atomic():
-
-                # Find the return request linked to this item
-                item_data = get_object_or_404(
-                    ReturnRequestItem.objects.filter(
-                        pk=item_id,
-                        return_request__customer=request.user
-                    ).values("return_request_id")
-                )
-
-                # Lock return request first
-                return_request = get_object_or_404(
-                    ReturnRequest.objects.select_for_update(),
-                    pk=item_data["return_request_id"],
-                    customer=request.user
-                )
-
-                # Lock the return item
-                item = get_object_or_404(
-                    ReturnRequestItem.objects.select_for_update(),
-                    pk=item_id,
-                    return_request=return_request
-                )
-
-                # Images allowed only while request is pending
-                if (
-                    return_request.status
-                    != ReturnRequest.ReturnStatus.REQUESTED
-                ):
-                    return Response(
-                        {
-                            "error": (
-                                "Images can only be added to a "
-                                "pending return request."
-                            )
-                        },
-                        status=status.HTTP_400_BAD_REQUEST
-                    )
-
-                # Validate uploaded image
-                payload = ReturnRequestImageSerializer(
-                    data=request.data
-                )
-
-                payload.is_valid(raise_exception=True)
-
-                # Save image
-                image = payload.save(
-                    return_item=item
-                )
-
-                return Response(
-                    ReturnRequestImageSerializer(image).data,
-                    status=status.HTTP_201_CREATED
-                )
-
-        except Exception as error:
-
-            if isinstance(error, serializers.ValidationError):
-                raise
-
-            return Response(
-                {"error": str(error)},
-                status=status.HTTP_400_BAD_REQUEST
-            )
- 
 
 
 

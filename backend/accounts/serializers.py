@@ -36,7 +36,6 @@ from orders.serializers import (
     OrderSerializer,
     OrderStatusHistorySerializer,
     OrderCancellationSerializer,
-    ReturnRequestImageSerializer,
     ReturnRequestItemSerializer,
     ReturnRequestSerializer,
     TrackingEventSerializer,
