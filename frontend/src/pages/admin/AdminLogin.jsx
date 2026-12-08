@@ -27,7 +27,7 @@ function AdminLogin({ onLoginSuccess}) {
         password,
       });
 
-      console.log("ADMIN LOGIN SUCCESS:", response.data);
+      
 
       localStorage.setItem("adminAccess", response.data.access);
       localStorage.setItem("adminRefresh", response.data.refresh);

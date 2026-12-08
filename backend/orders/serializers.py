@@ -293,13 +293,11 @@ class ReturnRequestItemSerializer(serializers.ModelSerializer):
             "order_item",
             "quantity",
             "reason",
-            "images",
             "created_at",
         ]
 
         read_only_fields = [
             "id",
-            "images",
             "created_at",
         ]
 

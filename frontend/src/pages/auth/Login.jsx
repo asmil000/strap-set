@@ -19,7 +19,6 @@ function Login({ onLoginSuccess, onSignup, onForgotPassword }) {
   const [loading, setLoading] = useState(false);
 
   const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
-
   function handleChange(e) {
     const { name, value } = e.target;
 
@@ -245,15 +244,15 @@ function Login({ onLoginSuccess, onSignup, onForgotPassword }) {
             {/* GOOGLE LOGIN */}
             <div className="google-login-wrapper">
               {googleClientId ? (
-                <GoogleLogin
-                  onSuccess={handleGoogleSuccess}
-                  onError={handleGoogleError}
-                  theme="outline"
-                  size="large"
-                  shape="rectangular"
-                  text="continue_with"
-                  width="100%"
-                />
+              <GoogleLogin
+  onSuccess={handleGoogleSuccess}
+  onError={handleGoogleError}
+  theme="outline"
+  size="large"
+  shape="rectangular"
+  text="continue_with"
+  width="334"
+/>
               ) : (
                 <p className="login-error">
                   Google Login configuration is missing.

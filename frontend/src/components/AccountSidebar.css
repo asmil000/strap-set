@@ -99,18 +99,13 @@
 
   cursor: pointer;
 }
-
-/* MOBILE RESPONSIVE */
-
-@media (max-width: 650px) {
+/* MOBILE / SMALL SCREEN RESPONSIVE */
+@media (max-width: 768px) {
   .profile-sidebar {
     position: static;
+    top: auto;
+    z-index: auto;
     min-height: auto;
+    width: 100%;
   }
-}
-.profile-sidebar {
-  position: sticky;
-  top: 105px;
-  align-self: start;
-  height: fit-content;
 }

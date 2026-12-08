@@ -206,10 +206,7 @@ function Wishlist({
                           src={image}
                           alt={product.name || "Product"}
                           onError={(e) => {
-                            console.log(
-                              "Wishlist image failed:",
-                              image
-                            );
+                            
                             e.currentTarget.style.display = "none";
                           }}
                         />

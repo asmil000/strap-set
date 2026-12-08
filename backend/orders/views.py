@@ -181,7 +181,6 @@ class AdminOrderDetailView(RetrieveAPIView):
                 "items",
                 "payments",
                 "status_history",
-                "return_requests__items__images",
                 "return_requests__refunds",
                 "refunds",
             )
@@ -917,7 +916,6 @@ class CustomerCheckoutView(APIView):
             status=status.HTTP_200_OK
         )
 
-
 class CustomerMyOrdersView(APIView):
 
     permission_classes = [IsAuthenticated, IsActiveCustomer]
@@ -940,7 +938,6 @@ class CustomerMyOrdersView(APIView):
                 "payments",
                 "return_requests__items__order_item__product",
                 "return_requests__items__order_item__variant",
-                "return_requests__items__images",
                 "return_requests__refunds",
                 "refunds",
             )
@@ -1068,7 +1065,6 @@ class CustomerMyOrdersView(APIView):
                     "unit_price": str(item.unit_price),
                     "total_price": str(item.total_price),
                     "image": image_url,
-
                     "cancelled_quantity": cancelled_quantity,
                     "remaining_cancel_quantity": remaining_cancel_quantity,
                 })
@@ -1117,81 +1113,76 @@ class CustomerMyOrdersView(APIView):
                 })
 
             # =================================
-            # CANCELLATION DETAILS
-            # =================================
-
-            cancellation_data = (
-                order_cancellations[-1]
-                if order_cancellations else None
-            )
-
-            # =================================
-            # RETURN REQUEST DETAILS
+            # RETURN REQUESTS
             # =================================
 
             return_requests_data = []
 
-            for return_request in order.return_requests.all():
+            for return_req in order.return_requests.all():
 
                 return_items_data = []
 
-                for return_item in return_request.items.all():
-
-                    order_item = return_item.order_item
-
-                    return_images = []
-
-                    for image in return_item.images.all():
-
-                        if image.image:
-
-                            return_images.append({
-                                "id": image.id,
-                                "image": request.build_absolute_uri(
-                                    image.image.url
-                                ),
-                                "uploaded_at": image.uploaded_at,
-                            })
+                for return_item in return_req.items.all():
 
                     return_items_data.append({
                         "id": return_item.id,
                         "order_item_id": return_item.order_item_id,
-                        "product_name": order_item.product_name,
-                        "variant_details": order_item.variant_details,
                         "quantity": return_item.quantity,
                         "reason": return_item.reason,
-                        "images": return_images,
-                        "created_at": return_item.created_at,
+                        "images": [],
+                        "created_at": getattr(
+                            return_item,
+                            "created_at",
+                            getattr(return_item, "updated_at", None)
+                        ),
                     })
 
-                return_refunds_data = []
+                req_refunds_data = []
 
-                for refund in return_request.refunds.all():
+                for req_refund in return_req.refunds.all():
 
-                    return_refunds_data.append({
-                        "id": refund.id,
-                        "amount": str(refund.amount),
-                        "method": refund.refund_method,
-                        "status": refund.status,
-                        "refund_reference": refund.refund_reference,
-                        "note": refund.note,
-                        "processed_at": refund.processed_at,
-                        "created_at": refund.created_at,
+                    req_refunds_data.append({
+                        "id": req_refund.id,
+                        "amount": str(req_refund.amount),
+                        "method": req_refund.refund_method,
+                        "status": req_refund.status,
+                        "refund_reference": req_refund.refund_reference,
+                        "note": req_refund.note,
+                        "processed_at": req_refund.processed_at,
+                        "created_at": req_refund.created_at,
                     })
+
+                req_created_at = getattr(
+                    return_req,
+                    "created_at",
+                    getattr(
+                        return_req,
+                        "requested_at",
+                        getattr(return_req, "updated_at", None)
+                    )
+                )
 
                 return_requests_data.append({
-                    "id": return_request.id,
-                    "reason": return_request.reason,
-                    "status": return_request.status,
-                    "admin_note": return_request.admin_note,
-                    "requested_at": return_request.requested_at,
-                    "updated_at": return_request.updated_at,
+                    "id": return_req.id,
+                    "reason": getattr(return_req, "reason", ""),
+                    "status": getattr(
+                        return_req,
+                        "status",
+                        getattr(return_req, "return_status", "")
+                    ),
+                    "admin_note": getattr(return_req, "admin_note", ""),
+                    "created_at": req_created_at,
+                    "updated_at": getattr(
+                        return_req,
+                        "updated_at",
+                        req_created_at
+                    ),
                     "items": return_items_data,
-                    "refunds": return_refunds_data,
+                    "refunds": req_refunds_data,
                 })
 
             # =================================
-            # DELIVERY STATUS
+            # SHIPMENT DETAILS
             # =================================
 
             shipment_data = None
@@ -1202,63 +1193,47 @@ class CustomerMyOrdersView(APIView):
 
                 shipment_data = {
                     "id": shipment.id,
-                    "status": shipment.status,
+                    "status": getattr(
+                        shipment,
+                        "status",
+                        getattr(shipment, "shipment_status", "")
+                    ),
+                    "tracking_number": getattr(shipment, "tracking_number", None),
+                    "courier_name": getattr(shipment, "courier_name", None),
+                    "created_at": getattr(
+                        shipment,
+                        "created_at",
+                        getattr(shipment, "updated_at", None)
+                    ),
                 }
 
-            # =================================
-            # FINAL ORDER RESPONSE
-            # =================================
-
             orders_data.append({
-
                 "id": order.id,
                 "order_number": order.order_number,
-                "created_at": order.created_at,
                 "status": order.status,
-                "shipping_address": order.shipping_address,
-
-                "payment_method": order.payment_method,
                 "payment_status": order.payment_status,
-                "payment_details": payment_data,
-
-                "cancellation": cancellation_data,
-                "cancellations": order_cancellations,
-
-                "cancel_reason": order.cancel_reason,
-
-                "refunds": refunds_data,
-                "return_requests": return_requests_data,
-
-                "shipment_details": shipment_data,
-                "stock_reserved_until": order.stock_reserved_until,
-                "stock_released": order.stock_released,
-
-                "can_continue_payment": (
-                    order.payment_method == Order.PaymentMethod.RAZORPAY
-                    and order.payment_status == Order.PaymentStatus.PENDING
-                    and order.status == Order.OrderStatus.PENDING
-                    and not order.stock_released
-                    and order.stock_reserved_until is not None
-                    and order.stock_reserved_until > timezone.now()
-                ),
-
+                "payment_method": order.payment_method,
                 "subtotal": str(order.subtotal),
                 "discount_amount": str(order.discount_amount),
                 "shipping_charge": str(order.shipping_charge),
-                "tax_amount": str(order.tax_amount),
                 "total_amount": str(order.total_amount),
-                "coupon_code": order.coupon_code,
-
+                "created_at": order.created_at,
+                "updated_at": order.updated_at,
                 "items": items_data,
+                "payment": payment_data,
+                "shipment": shipment_data,
+                "cancellations": order_cancellations,
+                "return_requests": return_requests_data,
+                "refunds": refunds_data,
             })
 
         return Response(
             {
-                "count": len(orders_data),
                 "orders": orders_data,
             },
             status=status.HTTP_200_OK
         )
+
 
 from cart.models import CartItem, WishlistItem
 class CustomerOrderCreateView(APIView):
@@ -3292,7 +3267,7 @@ class AdminShipmentCreateUpdateView(APIView):
             )
 
         except Exception as e:
-            print("DELIVERY STATUS ERROR:", repr(e))
+            
 
             return Response(
         {"error": "Unable to update delivery status."},

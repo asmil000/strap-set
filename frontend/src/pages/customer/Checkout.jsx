@@ -140,7 +140,7 @@ function Checkout({
 
           addresses = normalizeAddresses(addressResponse.data);
 
-          console.log("CHECKOUT ADDRESSES:", addresses);
+          
 
         } catch (addressErr) {
           console.error(

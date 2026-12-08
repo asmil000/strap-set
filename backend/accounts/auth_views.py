@@ -393,8 +393,7 @@ class GoogleLoginView(APIView):
             )
 
         except Exception as error:
-            print("GOOGLE LOGIN ERROR:", str(error))
-
+           
             return Response(
                 {"error": "Invalid Google authentication."},
                  status=status.HTTP_401_UNAUTHORIZED
