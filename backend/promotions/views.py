@@ -179,27 +179,9 @@ class CustomerOfferListView(ListAPIView):
 
     def get_queryset(self):
         now = timezone.now()
-
-        print("\n========== OFFER DEBUG ==========")
-        print("CURRENT TIME:", now)
-
-        for offer in Offer.objects.all():
-            print(
-                "NAME:", offer.name,
-                "| ACTIVE:", offer.is_active,
-                "| HOME:", offer.show_on_home,
-                "| START:", offer.start_date,
-                "| END:", offer.end_date
-            )
-
-        filtered = Offer.objects.filter(
+        return Offer.objects.filter(
             is_active=True,
             show_on_home=True,
             start_date__lte=now,
             end_date__gt=now,
-        )
-
-        print("FILTERED COUNT:", filtered.count())
-        print("=================================\n")
-
-        return filtered.order_by("-created_at")
+        ).order_by("-created_at")
