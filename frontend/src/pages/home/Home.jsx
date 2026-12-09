@@ -244,7 +244,7 @@ function Home({
         <div className="hero-image-container">
           <div className="hero-image-frame">
             <img
-              src={heroBeltImg}
+              src="/images/hero1.jpg"
               alt="Premium handcrafted leather belt"
             />
           </div>
