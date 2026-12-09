@@ -123,7 +123,7 @@ class Order(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        db_table = 'accounts_order'
+        db_table = 'orders_order'
         ordering = ["-created_at"]
 
     def __str__(self):

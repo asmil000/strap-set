@@ -1127,6 +1127,13 @@ class AdminLoginView(APIView):
         )
 
         if user is None:
+            user = authenticate(
+                request,
+                username=email,
+                password=password
+            )
+
+        if user is None:
             return Response(
                 {"error": "Invalid email or password."},
                 status=status.HTTP_401_UNAUTHORIZED
@@ -1161,8 +1168,6 @@ class AdminLoginView(APIView):
             },
             status=status.HTTP_200_OK
         )
-
-
 class AdminCustomerListView(generics.ListAPIView):
 
     serializer_class = AdminCustomerListSerializer
@@ -1270,298 +1275,218 @@ class AdminUnblockCustomerView(APIView):
         })
 
 
+from orders.models import Order as ShopOrder
 
 class AdminDashboardView(APIView):
-
     permission_classes = [IsAdminUser]
 
     def get(self, request):
+        import traceback
+        from orders.models import Order as DashboardOrder
 
-        today = timezone.localdate()
+        try:
+            today = timezone.localdate()
+            tz = timezone.get_current_timezone()
 
-        # DATE RANGES
+            last_7_days = today - timedelta(days=6)
+            current_month_start = today.replace(day=1)
 
-        last_7_days = today - timedelta(days=6)
-        current_month_start = today.replace(day=1)
+            current_month_index = today.year * 12 + today.month - 1
+            last_12_months_index = current_month_index - 11
 
-        current_month_index = today.year * 12 + today.month - 1
-        last_12_months_index = current_month_index - 11
-
-        last_12_months_start = today.replace(
-            year=last_12_months_index // 12,
-            month=(last_12_months_index % 12) + 1,
-            day=1
-        )
-
-        # CUSTOMER STATISTICS
-
-        customers = User.objects.filter(
-            role=User.Role.CUSTOMER
-        )
-
-        total_customers = customers.count()
-
-        active_customers = customers.filter(
-            account_status=User.AccountStatus.ACTIVE
-        ).count()
-
-        blocked_customers = customers.filter(
-            account_status=User.AccountStatus.BLOCKED
-        ).count()
-
-        # PRODUCT STATISTICS
-
-        products = Product.objects.filter(
-            is_deleted=False
-        )
-
-        total_products = products.count()
-
-        published_products = products.filter(
-            is_published=True
-        ).count()
-
-        total_variants = ProductVariant.objects.filter(
-            is_active=True
-        ).count()
-
-        low_stock_variants = ProductVariant.objects.filter(
-            is_active=True,
-            stock__gt=0,
-            stock__lt=models.F("low_stock_threshold")
-        ).count()
-
-        out_of_stock_variants = ProductVariant.objects.filter(
-            is_active=True,
-            stock=0
-        ).count()
-
-        # ORDER STATISTICS
-
-        total_orders = Order.objects.count()
-
-        pending_orders = Order.objects.filter(
-            status=Order.OrderStatus.PENDING
-        ).count()
-
-        delivered_orders = Order.objects.filter(
-            status=Order.OrderStatus.DELIVERED
-        ).count()
-
-        cancelled_orders = Order.objects.filter(
-            status=Order.OrderStatus.CANCELLED
-        ).count()
-
-        today_orders = Order.objects.filter(
-            created_at__date=today
-        ).count()
-
-        monthly_orders = Order.objects.filter(
-            created_at__date__gte=current_month_start,
-            created_at__date__lte=today
-        ).count()
-
-        # SUCCESSFUL PAYMENTS
-
-        successful_payments = Payment.objects.filter(
-            status=Payment.TransactionStatus.SUCCESS
-        )
-
-        # TOTAL SALES
-
-        total_sales = successful_payments.aggregate(
-            total=Coalesce(
-                Sum("amount"),
-                Decimal("0.00")
-            )
-        )["total"]
-
-        # TODAY'S SALES
-
-        today_sales = successful_payments.filter(
-            created_at__date=today
-        ).aggregate(
-            total=Coalesce(
-                Sum("amount"),
-                Decimal("0.00")
-            )
-        )["total"]
-
-        # CURRENT MONTH SALES
-
-        monthly_sales = successful_payments.filter(
-            created_at__date__gte=current_month_start,
-            created_at__date__lte=today
-        ).aggregate(
-            total=Coalesce(
-                Sum("amount"),
-                Decimal("0.00")
-            )
-        )["total"]
-
-        # LAST 7 DAYS SALES TREND
-
-        weekly_sales = (
-            successful_payments
-            .filter(
-                created_at__date__gte=last_7_days,
-                created_at__date__lte=today
-            )
-            .annotate(
-                sale_date=TruncDate("created_at")
-            )
-            .values("sale_date")
-            .annotate(
-                total=Sum("amount")
-            )
-        )
-
-        weekly_sales_map = {
-            item["sale_date"]: item["total"]
-            for item in weekly_sales
-        }
-
-        sales_trend_data = []
-
-        for day in range(7):
-
-            current_date = last_7_days + timedelta(days=day)
-
-            amount = weekly_sales_map.get(
-                current_date,
-                Decimal("0.00")
+            last_12_months_start = today.replace(
+                year=last_12_months_index // 12,
+                month=(last_12_months_index % 12) + 1,
+                day=1,
             )
 
-            sales_trend_data.append({
-                "date": current_date.strftime("%d %b"),
-                "total": str(amount)
-            })
+            customers = User.objects.filter(role=User.Role.CUSTOMER)
+            total_customers = customers.count()
+            active_customers = customers.filter(
+                account_status=User.AccountStatus.ACTIVE
+            ).count()
+            blocked_customers = customers.filter(
+                account_status=User.AccountStatus.BLOCKED
+            ).count()
 
-        # LAST 12 MONTHS SALES TREND
+            products = Product.objects.filter(is_deleted=False)
+            total_products = products.count()
+            published_products = products.filter(is_published=True).count()
 
-        monthly_sales_queryset = (
-            successful_payments
-            .filter(
-                created_at__date__gte=last_12_months_start,
-                created_at__date__lte=today
-            )
-            .annotate(
-                sale_month=TruncMonth("created_at")
-            )
-            .values("sale_month")
-            .annotate(
-                total=Sum("amount")
-            )
-        )
+            total_variants = ProductVariant.objects.filter(is_active=True).count()
+            low_stock_variants = ProductVariant.objects.filter(
+                is_active=True,
+                stock__gt=0,
+                stock__lt=models.F("low_stock_threshold"),
+            ).count()
+            out_of_stock_variants = ProductVariant.objects.filter(
+                is_active=True,
+                stock=0,
+            ).count()
 
-        monthly_sales_map = {
-            (
-                item["sale_month"].year,
-                item["sale_month"].month
-            ): item["total"]
-            for item in monthly_sales_queryset
-        }
+            total_orders = DashboardOrder.objects.count()
+            pending_orders = DashboardOrder.objects.filter(
+                status=DashboardOrder.OrderStatus.PENDING
+            ).count()
+            delivered_orders = DashboardOrder.objects.filter(
+                status=DashboardOrder.OrderStatus.DELIVERED
+            ).count()
+            cancelled_orders = DashboardOrder.objects.filter(
+                status=DashboardOrder.OrderStatus.CANCELLED
+            ).count()
+            today_orders = DashboardOrder.objects.filter(
+                created_at__date=today
+            ).count()
+            monthly_orders = DashboardOrder.objects.filter(
+                created_at__date__gte=current_month_start,
+                created_at__date__lte=today,
+            ).count()
 
-        monthly_sales_trend = []
-
-        for month_offset in range(12):
-
-            month_index = last_12_months_index + month_offset
-
-            year = month_index // 12
-            month = (month_index % 12) + 1
-
-            amount = monthly_sales_map.get(
-                (year, month),
-                Decimal("0.00")
-            )
-
-            month_date = today.replace(
-                year=year,
-                month=month,
-                day=1
+            successful_payments = Payment.objects.filter(
+                status=Payment.TransactionStatus.SUCCESS
             )
 
-            monthly_sales_trend.append({
-                "month": month_date.strftime("%b %Y"),
-                "total": str(amount)
-            })
+            total_sales = successful_payments.aggregate(
+                total=Coalesce(Sum("amount"), Decimal("0.00"))
+            )["total"]
 
-        # REFUND STATISTICS
+            today_sales = successful_payments.filter(
+                created_at__date=today
+            ).aggregate(
+                total=Coalesce(Sum("amount"), Decimal("0.00"))
+            )["total"]
 
-        completed_refunds = Refund.objects.filter(
-            status=Refund.RefundStatus.COMPLETED
-        )
+            monthly_sales = successful_payments.filter(
+                created_at__date__gte=current_month_start,
+                created_at__date__lte=today,
+            ).aggregate(
+                total=Coalesce(Sum("amount"), Decimal("0.00"))
+            )["total"]
 
-        total_refunds = completed_refunds.aggregate(
-            total=Coalesce(
-                Sum("amount"),
-                Decimal("0.00")
+            weekly_sales = (
+                successful_payments.filter(
+                    created_at__date__gte=last_7_days,
+                    created_at__date__lte=today,
+                )
+                .annotate(sale_date=TruncDate("created_at", tzinfo=tz))
+                .values("sale_date")
+                .annotate(total=Sum("amount"))
             )
-        )["total"]
 
+            weekly_sales_map = {
+                item["sale_date"]: item["total"]
+                for item in weekly_sales
+                if item["sale_date"] is not None
+            }
 
-        completed_refund_count = completed_refunds.count()
+            sales_trend_data = []
+            for day in range(7):
+                current_date = last_7_days + timedelta(days=day)
+                amount = weekly_sales_map.get(current_date, Decimal("0.00"))
+                sales_trend_data.append(
+                    {
+                        "date": current_date.strftime("%d %b"),
+                        "total": str(amount),
+                    }
+                )
 
-        # REVIEW STATISTICS
+            monthly_sales_queryset = (
+                successful_payments.filter(
+                    created_at__date__gte=last_12_months_start,
+                    created_at__date__lte=today,
+                )
+                .annotate(sale_month=TruncMonth("created_at", tzinfo=tz))
+                .values("sale_month")
+                .annotate(total=Sum("amount"))
+            )
 
-        total_reviews = ProductReview.objects.count()
+            monthly_sales_map = {
+                (item["sale_month"].year, item["sale_month"].month): item["total"]
+                for item in monthly_sales_queryset
+                if item["sale_month"] is not None
+            }
 
-        visible_reviews = ProductReview.objects.filter(
-            status=ProductReview.ReviewStatus.APPROVED
-        ).count()
+            monthly_sales_trend = []
+            for month_offset in range(12):
+                month_index = last_12_months_index + month_offset
+                year = month_index // 12
+                month = (month_index % 12) + 1
+                amount = monthly_sales_map.get((year, month), Decimal("0.00"))
+                month_date = today.replace(year=year, month=month, day=1)
+                monthly_sales_trend.append(
+                    {
+                        "month": month_date.strftime("%b %Y"),
+                        "total": str(amount),
+                    }
+                )
 
-        hidden_reviews = ProductReview.objects.filter(
-            status=ProductReview.ReviewStatus.HIDDEN
-        ).count()
+            completed_refunds = Refund.objects.filter(
+                status=Refund.RefundStatus.COMPLETED
+            )
 
-        # DASHBOARD RESPONSE
+            total_refunds = completed_refunds.aggregate(
+                total=Coalesce(Sum("amount"), Decimal("0.00"))
+            )["total"]
 
-        return Response(
-            {
-                "customers": {
-                    "total": total_customers,
-                    "active": active_customers,
-                    "blocked": blocked_customers,
+            completed_refund_count = completed_refunds.count()
+
+            total_reviews = ProductReview.objects.count()
+            visible_reviews = ProductReview.objects.filter(
+                status=ProductReview.ReviewStatus.APPROVED
+            ).count()
+            hidden_reviews = ProductReview.objects.filter(
+                status=ProductReview.ReviewStatus.HIDDEN
+            ).count()
+
+            return Response(
+                {
+                    "customers": {
+                        "total": total_customers,
+                        "active": active_customers,
+                        "blocked": blocked_customers,
+                    },
+                    "products": {
+                        "total": total_products,
+                        "published": published_products,
+                        "total_variants": total_variants,
+                        "low_stock": low_stock_variants,
+                        "out_of_stock": out_of_stock_variants,
+                    },
+                    "orders": {
+                        "total": total_orders,
+                        "pending": pending_orders,
+                        "delivered": delivered_orders,
+                        "cancelled": cancelled_orders,
+                        "today": today_orders,
+                        "monthly": monthly_orders,
+                    },
+                    "sales": {
+                        "total": str(total_sales),
+                        "today": str(today_sales),
+                        "monthly": str(monthly_sales),
+                        "total_refunds": str(total_refunds),
+                        "completed_refund_count": completed_refund_count,
+                    },
+                    "sales_trend": sales_trend_data,
+                    "monthly_sales_trend": monthly_sales_trend,
+                    "reviews": {
+                        "total": total_reviews,
+                        "visible": visible_reviews,
+                        "hidden": hidden_reviews,
+                    },
                 },
-
-                "products": {
-                    "total": total_products,
-                    "published": published_products,
-                    "total_variants": total_variants,
-                    "low_stock": low_stock_variants,
-                    "out_of_stock": out_of_stock_variants,
+                status=status.HTTP_200_OK,
+            )
+        except Exception as e:
+            return Response(
+                {
+                    "error": str(e),
+                    "type": type(e).__name__,
+                    "trace": traceback.format_exc().splitlines()[-5:],
                 },
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            )
 
-                "orders": {
-                    "total": total_orders,
-                    "pending": pending_orders,
-                    "delivered": delivered_orders,
-                    "cancelled": cancelled_orders,
-                    "today": today_orders,
-                    "monthly": monthly_orders,
-                },
-
-                "sales": {
-                    "total": str(total_sales),
-                    "today": str(today_sales),
-                    "monthly": str(monthly_sales),
-                    "total_refunds": str(total_refunds),
-                    "completed_refund_count": completed_refund_count,
-                },
-
-                "sales_trend": sales_trend_data,
-
-                "monthly_sales_trend": monthly_sales_trend,
-
-                                "reviews": {
-                                    "total": total_reviews,
-                                    "visible": visible_reviews,
-                                    "hidden": hidden_reviews,
-                                }
-            },
-            status=status.HTTP_200_OK
-        )
 class AdminSettingsView(APIView):
 
     permission_classes = [IsAdminUser]

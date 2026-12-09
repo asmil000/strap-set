@@ -1,4 +1,3 @@
-
 import { useCallback, useEffect, useState } from "react";
 import adminApi from "../../services/AdminApi";
 import AdminSidebar from "../../components/AdminSideBar";
@@ -107,9 +106,11 @@ function AdminDashboard({ onNavigate, onLogout, adminUser }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const fetchDashboard = useCallback(async () => {
+  const fetchDashboard = useCallback(async (showSpinner = false) => {
     try {
-      setLoading(true);
+      if (showSpinner) {
+        setLoading(true);
+      }
       setError("");
 
       const response = await adminApi.get("admin/dashboard/");
@@ -125,12 +126,14 @@ function AdminDashboard({ onNavigate, onLogout, adminUser }) {
           "Unable to load dashboard. Please try again."
       );
     } finally {
-      setLoading(false);
+      if (showSpinner) {
+        setLoading(false);
+      }
     }
   }, []);
 
   useEffect(() => {
-    fetchDashboard();
+    fetchDashboard(true);
   }, [fetchDashboard]);
 
   const customers = dashboard?.customers || {};
@@ -262,20 +265,19 @@ function AdminDashboard({ onNavigate, onLogout, adminUser }) {
 
       <main className="admin-dashboard-main">
         <AdminNavbar
-  title="Dashboard Overview"
-  onNavigate={onNavigate}
-  adminUser={adminUser}
-/>
+          title="Dashboard Overview"
+          onNavigate={onNavigate}
+          adminUser={adminUser}
+        />
 
         <section className="admin-dashboard-content">
-
           {/* REFRESH */}
 
           <div className="dashboard-toolbar">
             <button
               type="button"
               className="dashboard-refresh-button"
-              onClick={fetchDashboard}
+              onClick={() => fetchDashboard(false)}
               disabled={loading}
             >
               ↻ {loading ? "Loading..." : "Refresh"}
@@ -290,7 +292,7 @@ function AdminDashboard({ onNavigate, onLogout, adminUser }) {
 
               <button
                 type="button"
-                onClick={fetchDashboard}
+                onClick={() => fetchDashboard(true)}
                 disabled={loading}
               >
                 Try Again

@@ -12,6 +12,7 @@ import {
   useLocation,
 } from "react-router-dom";
 import "./LoginPrompt.css";
+
 // Authentication pages
 import Register from "./pages/auth/Register";
 import EmailConfirmation from "./pages/auth/EmailConfirmation";
@@ -71,7 +72,6 @@ import Checkout from "./pages/customer/Checkout";
 import MyOrders from "./pages/orders/MyOrders";
 import OrderDetails from "./pages/orders/OrderDetails";
 
-
 function App() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -108,6 +108,7 @@ function App() {
     about: "/about",
     contact: "/contact",
 
+    "admin-root": "/admin",
     "admin-login": "/admin/login",
     "admin-dashboard": "/admin/dashboard",
     "admin-customers": "/admin/customers",
@@ -134,25 +135,25 @@ function App() {
       ? location.pathname.replace(/\/+$/, "")
       : location.pathname;
 
-  const page = Object.keys(pageRoutes).find(
-    (key) => pageRoutes[key] === currentPath
-  ) || "not-found";
+  const page =
+    Object.keys(pageRoutes).find((key) => pageRoutes[key] === currentPath) ||
+    "not-found";
 
   const [previousPage, setPreviousPage] = useState("home");
 
-
   const setPage = (nextPage) => {
-  const protectedPages = ["cart", "wishlist", "checkout"];
+    const protectedPages = ["cart", "wishlist", "checkout"];
 
-  if (
-    protectedPages.includes(nextPage) &&
-    !protectedPages.includes(page)
-  ) {
-    setPreviousPage(page);
-  }
+    if (
+      protectedPages.includes(nextPage) &&
+      !protectedPages.includes(page)
+    ) {
+      setPreviousPage(page);
+    }
 
-  navigate(pageRoutes[nextPage] || "/not-found");
-};
+    navigate(pageRoutes[nextPage] || "/not-found");
+  };
+
   const [searchQuery, setSearchQuery] = useState("");
   const [showLoginPrompt, setShowLoginPrompt] = useState(false);
   const [pendingAuthRedirect, setPendingAuthRedirect] = useState(null);
@@ -185,24 +186,16 @@ function App() {
 
   // CUSTOMER LIST PAGINATION
   const [adminCustomersPage, setAdminCustomersPage] = useState(() => {
-    const savedPage = Number(
-      sessionStorage.getItem("adminCustomersPage")
-    );
+    const savedPage = Number(sessionStorage.getItem("adminCustomersPage"));
 
-    return Number.isInteger(savedPage) && savedPage > 0
-      ? savedPage
-      : 1;
+    return Number.isInteger(savedPage) && savedPage > 0 ? savedPage : 1;
   });
 
   // PRODUCT LIST PAGINATION
   const [adminProductsPage, setAdminProductsPage] = useState(() => {
-    const savedPage = Number(
-      sessionStorage.getItem("adminProductsPage")
-    );
+    const savedPage = Number(sessionStorage.getItem("adminProductsPage"));
 
-    return Number.isInteger(savedPage) && savedPage > 0
-      ? savedPage
-      : 1;
+    return Number.isInteger(savedPage) && savedPage > 0 ? savedPage : 1;
   });
 
   const [editProductId, setEditProductId] = useState(null);
@@ -262,8 +255,7 @@ function App() {
   ];
 
   const isLoggedIn =
-  Boolean(localStorage.getItem("access")) &&
-  Boolean(currentUser);
+    Boolean(localStorage.getItem("access")) && Boolean(currentUser);
 
   // SCROLL TO TOP WHEN PAGE CHANGES
   useEffect(() => {
@@ -272,17 +264,18 @@ function App() {
       behavior: "instant",
     });
   }, [page]);
-  // GUEST LOGIN PROMPT
-useEffect(() => {
-  const protectedPages = ["cart", "wishlist", "checkout"];
 
-  if (!isLoggedIn && protectedPages.includes(page)) {
-    setPendingAuthRedirect(page);
-    setShowLoginPrompt(true);
-  } else {
-    setShowLoginPrompt(false);
-  }
-}, [page, isLoggedIn]);
+  // GUEST LOGIN PROMPT
+  useEffect(() => {
+    const protectedPages = ["cart", "wishlist", "checkout"];
+
+    if (!isLoggedIn && protectedPages.includes(page)) {
+      setPendingAuthRedirect(page);
+      setShowLoginPrompt(true);
+    } else {
+      setShowLoginPrompt(false);
+    }
+  }, [page, isLoggedIn]);
 
   // SAVE CURRENT PAGE
   useEffect(() => {
@@ -295,9 +288,7 @@ useEffect(() => {
 
   // CLEAR BLOCKED CUSTOMER FLAG
   useEffect(() => {
-    if (
-      sessionStorage.getItem("blockedCustomerLogout") === "true"
-    ) {
+    if (sessionStorage.getItem("blockedCustomerLogout") === "true") {
       sessionStorage.removeItem("blockedCustomerLogout");
     }
   }, []);
@@ -322,10 +313,7 @@ useEffect(() => {
 
         setCurrentUser(userData);
 
-        localStorage.setItem(
-          "currentUser",
-          JSON.stringify(userData)
-        );
+        localStorage.setItem("currentUser", JSON.stringify(userData));
       } catch (error) {
         console.error(
           "Unable to fetch profile:",
@@ -369,11 +357,12 @@ useEffect(() => {
     setSelectedOffer("");
     setPage("shop");
   }
+
   // SHOP CATEGORY FILTER
-function handleShopCategoryFilter(categoryId) {
-  setSelectedCategory(categoryId);
-  setSelectedOffer("");
-}
+  function handleShopCategoryFilter(categoryId) {
+    setSelectedCategory(categoryId);
+    setSelectedOffer("");
+  }
 
   // HOME COLLECTION EXPLORE
   function handleShopCollection(collectionId) {
@@ -390,7 +379,6 @@ function handleShopCategoryFilter(categoryId) {
 
   // CUSTOMER NAVIGATION
   function handleNavigate(section, data) {
-    // CART CHECKOUT
     if (section === "checkout") {
       const cartCheckoutData = {
         type: "cart",
@@ -407,7 +395,6 @@ function handleShopCategoryFilter(categoryId) {
       return;
     }
 
-    // CUSTOMER ORDER DETAILS
     if (section === "order-details") {
       setSelectedOrder(data?.order || null);
       setSelectedOrderItem(data?.selectedItem || null);
@@ -431,7 +418,6 @@ function handleShopCategoryFilter(categoryId) {
 
   // ADMIN NAVIGATION
   function handleAdminNavigate(section) {
-    // ADMIN ORDER DETAILS
     if (section.startsWith("order-details-")) {
       const orderId = section.replace("order-details-", "");
 
@@ -440,7 +426,6 @@ function handleShopCategoryFilter(categoryId) {
       return;
     }
 
-    // EDIT PRODUCT
     if (section.startsWith("edit-product-")) {
       const productId = section.replace("edit-product-", "");
 
@@ -449,7 +434,6 @@ function handleShopCategoryFilter(categoryId) {
       return;
     }
 
-    // EDIT COUPON
     if (section.startsWith("edit-coupon-")) {
       const couponId = section.replace("edit-coupon-", "");
 
@@ -458,7 +442,6 @@ function handleShopCategoryFilter(categoryId) {
       return;
     }
 
-    // EDIT OFFER
     if (section.startsWith("edit-offer-")) {
       const offerId = section.replace("edit-offer-", "");
 
@@ -502,10 +485,7 @@ function handleShopCategoryFilter(categoryId) {
   async function handleLoginSuccess(userData) {
     setCurrentUser(userData);
 
-    localStorage.setItem(
-      "currentUser",
-      JSON.stringify(userData)
-    );
+    localStorage.setItem("currentUser", JSON.stringify(userData));
 
     if (pendingCheckout) {
       setCheckoutData(pendingCheckout);
@@ -519,24 +499,22 @@ function handleShopCategoryFilter(categoryId) {
       sessionStorage.removeItem("pendingCheckout");
 
       setPage("checkout");
-    }else if (pendingAuthRedirect) {
-  const destination = pendingAuthRedirect;
+    } else if (pendingAuthRedirect) {
+      const destination = pendingAuthRedirect;
 
-  setPendingAuthRedirect(null);
-  setPage(destination);
-} else {
-  setPage("home");
-}
+      setPendingAuthRedirect(null);
+      setPage(destination);
+    } else {
+      setPage("home");
+    }
+
     try {
       const response = await api.get("profile/");
       const updatedUser = response.data.user;
 
       setCurrentUser(updatedUser);
 
-      localStorage.setItem(
-        "currentUser",
-        JSON.stringify(updatedUser)
-      );
+      localStorage.setItem("currentUser", JSON.stringify(updatedUser));
     } catch (error) {
       console.error(
         "Profile fetch failed:",
@@ -597,25 +575,16 @@ function handleShopCategoryFilter(categoryId) {
       formData.append("phone", updatedData.phone);
 
       if (updatedData.profile_image instanceof File) {
-        formData.append(
-          "profile_image",
-          updatedData.profile_image
-        );
+        formData.append("profile_image", updatedData.profile_image);
       }
 
-      const response = await api.patch(
-        "profile/update/",
-        formData
-      );
+      const response = await api.patch("profile/update/", formData);
 
       const updatedUser = response.data.user;
 
       setCurrentUser(updatedUser);
 
-      localStorage.setItem(
-        "currentUser",
-        JSON.stringify(updatedUser)
-      );
+      localStorage.setItem("currentUser", JSON.stringify(updatedUser));
 
       return true;
     } catch (error) {
@@ -625,11 +594,7 @@ function handleShopCategoryFilter(categoryId) {
       );
 
       alert(
-        JSON.stringify(
-          error.response?.data || error.message,
-          null,
-          2
-        )
+        JSON.stringify(error.response?.data || error.message, null, 2)
       );
 
       return false;
@@ -638,10 +603,7 @@ function handleShopCategoryFilter(categoryId) {
 
   // CHANGE PASSWORD
   async function handleChangePassword(passwordData) {
-    const response = await api.post(
-      "change-password/",
-      passwordData
-    );
+    const response = await api.post("change-password/", passwordData);
 
     return response.data;
   }
@@ -658,22 +620,16 @@ function handleShopCategoryFilter(categoryId) {
 
   // VERIFY EMAIL CHANGE OTP
   async function handleVerifyEmailOTP(otp) {
-    const response = await api.post(
-      "email-change/verify-otp/",
-      {
-        new_email: newEmail,
-        otp: otp,
-      }
-    );
+    const response = await api.post("email-change/verify-otp/", {
+      new_email: newEmail,
+      otp: otp,
+    });
 
     const updatedUser = response.data.user;
 
     setCurrentUser(updatedUser);
 
-    localStorage.setItem(
-      "currentUser",
-      JSON.stringify(updatedUser)
-    );
+    localStorage.setItem("currentUser", JSON.stringify(updatedUser));
 
     setPage("email-changed-success");
   }
@@ -721,49 +677,46 @@ function handleShopCategoryFilter(categoryId) {
           },
         }}
       />
+
       {showLoginPrompt && !isLoggedIn && (
-  <div className="login-prompt-overlay">
-    <div className="login-prompt-modal">
-      <div className="login-prompt-icon">♙</div>
+        <div className="login-prompt-overlay">
+          <div className="login-prompt-modal">
+            <div className="login-prompt-icon">♙</div>
 
-      <h2>Login Required</h2>
+            <h2>Login Required</h2>
 
-      <p>
-        Please login to access your cart, wishlist and checkout.
-      </p>
+            <p>Please login to access your cart, wishlist and checkout.</p>
 
-      <button
-        type="button"
-        className="login-prompt-login"
-        onClick={() => {
-          setShowLoginPrompt(false);
-          setPage("login");
-        }}
-      >
-        Login
-      </button>
+            <button
+              type="button"
+              className="login-prompt-login"
+              onClick={() => {
+                setShowLoginPrompt(false);
+                setPage("login");
+              }}
+            >
+              Login
+            </button>
 
-      <button
-  type="button"
-  className="login-prompt-continue"
-  onClick={() => {
-    setShowLoginPrompt(false);
-    setPendingAuthRedirect(null);
+            <button
+              type="button"
+              className="login-prompt-continue"
+              onClick={() => {
+                setShowLoginPrompt(false);
+                setPendingAuthRedirect(null);
 
-    setPendingCheckout(null);
-    sessionStorage.removeItem("pendingCheckout");
-  }}
->
-  Maybe later
-</button>
-    </div>
-  </div>
-)}
+                setPendingCheckout(null);
+                sessionStorage.removeItem("pendingCheckout");
+              }}
+            >
+              Maybe later
+            </button>
+          </div>
+        </div>
+      )}
 
       <Routes>
-
         {/* HOME */}
-
         <Route
           path="/"
           element={
@@ -782,7 +735,6 @@ function handleShopCategoryFilter(categoryId) {
         />
 
         {/* CUSTOMER SHOP */}
-
         <Route
           path="/shop"
           element={
@@ -810,15 +762,14 @@ function handleShopCategoryFilter(categoryId) {
                 setPage("product-details");
               }}
               onRequireLogin={() => {
-  setPendingAuthRedirect("shop");
-  setShowLoginPrompt(true);
-}}
+                setPendingAuthRedirect("shop");
+                setShowLoginPrompt(true);
+              }}
             />
           }
         />
 
         {/* COLLECTIONS */}
-
         <Route
           path="/collections"
           element={
@@ -844,15 +795,14 @@ function handleShopCategoryFilter(categoryId) {
                 setPage("product-details");
               }}
               onRequireLogin={() => {
-  setPendingAuthRedirect("collections");
-  setShowLoginPrompt(true);
-}}
+                setPendingAuthRedirect("collections");
+                setShowLoginPrompt(true);
+              }}
             />
           }
         />
 
         {/* CART */}
-
         <Route
           path="/cart"
           element={
@@ -903,7 +853,6 @@ function handleShopCategoryFilter(categoryId) {
         />
 
         {/* WISHLIST */}
-
         <Route
           path="/wishlist"
           element={
@@ -932,7 +881,6 @@ function handleShopCategoryFilter(categoryId) {
         />
 
         {/* AUTHENTICATION */}
-
         <Route
           path="/login"
           element={
@@ -965,30 +913,18 @@ function handleShopCategoryFilter(categoryId) {
         <Route
           path="/confirm"
           element={
-            <EmailConfirmation
-              email={email}
-              onOTPSent={handleOTPSent}
-            />
+            <EmailConfirmation email={email} onOTPSent={handleOTPSent} />
           }
         />
 
         <Route
           path="/verify"
-          element={
-            <VerifyOTP
-              email={email}
-              onVerified={handleVerified}
-            />
-          }
+          element={<VerifyOTP email={email} onVerified={handleVerified} />}
         />
 
         <Route
           path="/success"
-          element={
-            <Success
-              onBackToLogin={() => setPage("login")}
-            />
-          }
+          element={<Success onBackToLogin={() => setPage("login")} />}
         />
 
         <Route
@@ -1025,7 +961,6 @@ function handleShopCategoryFilter(categoryId) {
         />
 
         {/* CUSTOMER PROFILE */}
-
         <Route
           path="/profile"
           element={
@@ -1103,19 +1038,9 @@ function handleShopCategoryFilter(categoryId) {
           }
         />
 
-        <Route
-          path="/my-coupons"
-          element={
-            <MyCoupons {...customerPageProps} />
-          }
-        />
+        <Route path="/my-coupons" element={<MyCoupons {...customerPageProps} />} />
 
-        <Route
-          path="/wallet"
-          element={
-            <Wallet {...customerPageProps} />
-          }
-        />
+        <Route path="/wallet" element={<Wallet {...customerPageProps} />} />
 
         <Route
           path="/addresses"
@@ -1132,13 +1057,7 @@ function handleShopCategoryFilter(categoryId) {
         />
 
         {/* CUSTOMER ORDERS */}
-
-        <Route
-          path="/my-orders"
-          element={
-            <MyOrders {...customerPageProps} />
-          }
-        />
+        <Route path="/my-orders" element={<MyOrders {...customerPageProps} />} />
 
         <Route
           path="/order-details"
@@ -1158,75 +1077,73 @@ function handleShopCategoryFilter(categoryId) {
         />
 
         {/* PRODUCT DETAILS */}
+        <Route
+          path="/product-details"
+          element={
+            <ProductDetails
+              productId={selectedProductId}
+              selectedVariantId={selectedVariantId}
+              user={currentUser}
+              productPreviousPage={productPreviousPage}
+              onBack={() => setPage(productPreviousPage)}
+              onSignIn={() => {
+                setPreviousPage("product-details");
+                setPendingAuthRedirect("product-details");
+                setShowLoginPrompt(true);
+              }}
+              onWishlistRequireLogin={() => {
+                setPreviousPage("product-details");
+                setPendingAuthRedirect("product-details");
+                setShowLoginPrompt(true);
+              }}
+              onRequireLogin={(data) => {
+                if (!isLoggedIn) {
+                  setPreviousPage("product-details");
+                  setPendingCheckout(data);
 
-       <Route
-  path="/product-details"
-  element={
-    <ProductDetails
-      productId={selectedProductId}
-      selectedVariantId={selectedVariantId}
-      user={currentUser}
-      productPreviousPage={productPreviousPage}
-      onBack={() => setPage(productPreviousPage)}
-      onSignIn={() => {
-        setPreviousPage("product-details");
-        setPendingAuthRedirect("product-details");
-        setShowLoginPrompt(true);
-      }}
-      onWishlistRequireLogin={() => {
-        setPreviousPage("product-details");
-        setPendingAuthRedirect("product-details");
-        setShowLoginPrompt(true);
-      }}
-      onRequireLogin={(data) => {
-        if (!isLoggedIn) {
-          setPreviousPage("product-details");
-          setPendingCheckout(data);
+                  sessionStorage.setItem(
+                    "pendingCheckout",
+                    JSON.stringify(data)
+                  );
 
-          sessionStorage.setItem(
-            "pendingCheckout",
-            JSON.stringify(data)
-          );
+                  setShowLoginPrompt(true);
+                  return;
+                }
 
-          setShowLoginPrompt(true);
-          return;
-        }
+                setCheckoutData(data);
 
-        setCheckoutData(data);
+                sessionStorage.setItem(
+                  "checkoutData",
+                  JSON.stringify(data)
+                );
 
-        sessionStorage.setItem(
-          "checkoutData",
-          JSON.stringify(data)
-        );
+                setPage("checkout");
+              }}
+              onProfile={() => setPage("profile")}
+              onNavigate={handleNavigate}
+              onViewProduct={(productId) => {
+                setSelectedProductId(productId);
+                setSelectedVariantId(null);
 
-        setPage("checkout");
-      }}
-      onProfile={() => setPage("profile")}
-      onNavigate={handleNavigate}
-      onViewProduct={(productId) => {
-        setSelectedProductId(productId);
-        setSelectedVariantId(null);
+                sessionStorage.setItem(
+                  "selectedProductId",
+                  String(productId)
+                );
 
-        sessionStorage.setItem(
-          "selectedProductId",
-          String(productId)
-        );
+                sessionStorage.removeItem("selectedVariantId");
 
-        sessionStorage.removeItem("selectedVariantId");
-
-        window.scrollTo({
-          top: 0,
-          behavior: "instant",
-        });
-      }}
-      searchQuery={searchQuery}
-      onSearchChange={setSearchQuery}
-    />
-  }
-/>
+                window.scrollTo({
+                  top: 0,
+                  behavior: "instant",
+                });
+              }}
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+            />
+          }
+        />
 
         {/* CHECKOUT */}
-
         <Route
           path="/checkout"
           element={
@@ -1247,82 +1164,51 @@ function handleShopCategoryFilter(categoryId) {
                     setPage("product-details");
                   }
                 }}
-                searchQuery={searchQuery}
-                onSearchChange={setSearchQuery}
               />
             ) : (
-              <Navigate to="/cart" replace />
+              <Navigate to="/shop" replace />
             )
           }
         />
 
-        {/* ABOUT AND CONTACT */}
+        {/* ABOUT & CONTACT */}
+        <Route path="/about" element={<AboutUs {...customerPageProps} />} />
+        <Route path="/contact" element={<ContactUs {...customerPageProps} />} />
 
+        {/* ADMIN ROOT REDIRECT */}
         <Route
-          path="/about"
-          element={
-            <AboutUs
-              user={currentUser}
-              onSignIn={() => setPage("login")}
-              onProfile={() => setPage("profile")}
-              onNavigate={handleNavigate}
-              searchQuery={searchQuery}
-              onSearchChange={setSearchQuery}
-            />
-          }
+          path="/admin"
+          element={<Navigate to="/admin/dashboard" replace />}
         />
 
-        <Route
-          path="/contact"
-          element={
-            <ContactUs
-              user={currentUser}
-              onSignIn={() => setPage("login")}
-              onProfile={() => setPage("profile")}
-              onNavigate={handleNavigate}
-              searchQuery={searchQuery}
-              onSearchChange={setSearchQuery}
-            />
-          }
-        />
-
-        {/* ADMIN */}
-
+        {/* ADMIN ROUTES */}
         <Route
           path="/admin/login"
-          element={
-            <AdminLogin
-              onLoginSuccess={handleAdminLoginSuccess}
-            />
-          }
+          element={<AdminLogin onLoginSuccess={handleAdminLoginSuccess} />}
         />
 
         <Route
           path="/admin/dashboard"
           element={
-            <AdminDashboard {...adminPageProps} />
+            <AdminDashboard
+              {...adminPageProps}
+              toast={adminToast}
+              onShowToast={setAdminToast}
+            />
           }
         />
-
-        {/* ADMIN CUSTOMERS */}
 
         <Route
           path="/admin/customers"
           element={
             <CustomerList
+              {...adminPageProps}
               page={adminCustomersPage}
               onPageChange={setAdminCustomersPage}
-              onViewCustomer={(customer) => {
+              onSelectCustomer={(customer) => {
                 setSelectedCustomer(customer);
-
-                sessionStorage.setItem(
-                  "adminCustomersPage",
-                  String(adminCustomersPage)
-                );
-
                 setPage("admin-customer-details");
               }}
-              {...adminPageProps}
             />
           }
         />
@@ -1331,191 +1217,138 @@ function handleShopCategoryFilter(categoryId) {
           path="/admin/customer-details"
           element={
             <CustomerDetails
+              {...adminPageProps}
               customer={selectedCustomer}
-              onBack={() => setPage("admin-customers")}
-              onLogout={handleAdminLogout}
-              onCustomerUpdated={setSelectedCustomer}
-              onNavigate={handleAdminNavigate}
             />
           }
         />
 
-        {/* ADMIN ORDERS */}
-
         <Route
           path="/admin/orders"
-          element={
-            <Orders {...adminPageProps} />
-          }
+          element={<Orders {...adminPageProps} />}
         />
 
         <Route
           path="/admin/order-details"
           element={
             <AdminOrderDetails
-              orderId={selectedAdminOrderId}
               {...adminPageProps}
+              orderId={selectedAdminOrderId}
             />
           }
         />
-
-        {/* ADMIN PRODUCTS */}
 
         <Route
           path="/admin/products"
           element={
             <Products
+              {...adminPageProps}
               page={adminProductsPage}
               onPageChange={setAdminProductsPage}
-              {...adminPageProps}
+              onEditProduct={(productId) => {
+                setEditProductId(productId);
+                setPage("admin-edit-product");
+              }}
             />
           }
         />
 
         <Route
           path="/admin/products/add"
-          element={
-            <AddProduct
-              productId={null}
-              onNavigate={handleAdminNavigate}
-              onLogout={handleAdminLogout}
-              onProductSaved={() => {
-                setEditProductId(null);
-                setPage("admin-products");
-              }}
-            />
-          }
+          element={<AddProduct {...adminPageProps} />}
         />
 
         <Route
           path="/admin/products/edit"
           element={
             <AddProduct
+              {...adminPageProps}
               productId={editProductId}
-              onNavigate={handleAdminNavigate}
-              onLogout={handleAdminLogout}
-              onProductSaved={() => {
-                setEditProductId(null);
-                setPage("admin-products");
+              isEdit={true}
+            />
+          }
+        />
+
+        <Route
+          path="/admin/categories"
+          element={<Categories {...adminPageProps} />}
+        />
+
+        <Route
+          path="/admin/inventory"
+          element={<AdminInventory {...adminPageProps} />}
+        />
+
+        <Route
+          path="/admin/product-reviews"
+          element={<ProductReviews {...adminPageProps} />}
+        />
+
+        <Route
+          path="/admin/settings"
+          element={<AdminSettings {...adminPageProps} />}
+        />
+
+        <Route
+          path="/admin/coupons"
+          element={
+            <Coupons
+              {...adminPageProps}
+              onEditCoupon={(id) => {
+                setEditCouponId(id);
+                setPage("admin-edit-coupon");
               }}
             />
           }
         />
 
-        {/* ADMIN CATEGORIES */}
-
-        <Route
-          path="/admin/categories"
-          element={
-            <Categories {...adminPageProps} />
-          }
-        />
-
-        {/* ADMIN INVENTORY */}
-
-        <Route
-          path="/admin/inventory"
-          element={
-            <AdminInventory {...adminPageProps} />
-          }
-        />
-
-        {/* ADMIN PRODUCT REVIEWS */}
-
-        <Route
-          path="/admin/product-reviews"
-          element={
-            <ProductReviews {...adminPageProps} />
-          }
-        />
-
-        {/* ADMIN SETTINGS */}
-
-        <Route
-          path="/admin/settings"
-          element={
-            <AdminSettings {...adminPageProps} />
-          }
-        />
-
-        {/* ADMIN COUPONS */}
-
-        <Route
-          path="/admin/coupons"
-          element={
-            <Coupons {...adminPageProps} />
-          }
-        />
-
         <Route
           path="/admin/coupons/add"
-          element={
-            <CouponForm {...adminPageProps} />
-          }
+          element={<CouponForm {...adminPageProps} />}
         />
 
         <Route
           path="/admin/coupons/edit"
           element={
             <CouponForm
-              couponId={editCouponId}
               {...adminPageProps}
+              couponId={editCouponId}
+              isEdit={true}
             />
           }
         />
 
-        {/* ADMIN OFFERS */}
-
         <Route
           path="/admin/offers"
           element={
-            <>
-              <Offers {...adminPageProps} />
-
-              {adminToast.show && (
-                <div className="offer-toast">
-                  <span className="offer-toast-icon">✓</span>
-
-                  <div>
-                    <strong>Success</strong>
-                    <p>{adminToast.message}</p>
-                  </div>
-                </div>
-              )}
-            </>
+            <Offers
+              {...adminPageProps}
+              onEditOffer={(id) => {
+                setEditOfferId(id);
+                setPage("admin-edit-offer");
+              }}
+            />
           }
         />
 
         <Route
           path="/admin/offers/add"
-          element={
-            <OfferForm
-              onNavigate={handleAdminNavigate}
-              onLogout={handleAdminLogout}
-              setAdminToast={setAdminToast}
-            />
-          }
+          element={<OfferForm {...adminPageProps} />}
         />
 
         <Route
           path="/admin/offers/edit"
           element={
             <OfferForm
+              {...adminPageProps}
               offerId={editOfferId}
-              onNavigate={handleAdminNavigate}
-              onLogout={handleAdminLogout}
-              setAdminToast={setAdminToast}
+              isEdit={true}
             />
           }
         />
 
-        {/* 404 */}
-
-        <Route
-          path="*"
-          element={<NotFound />}
-        />
-
+        {/* FALLBACK */}
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </>
   );

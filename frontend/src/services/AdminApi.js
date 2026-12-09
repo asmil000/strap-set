@@ -1,4 +1,3 @@
-
 import axios from "axios";
 
 const adminApi = axios.create({
@@ -29,7 +28,8 @@ adminApi.interceptors.response.use(
     if (
       error.response?.status === 401 &&
       originalRequest &&
-      !originalRequest._retry
+      !originalRequest._retry &&
+      !originalRequest.url?.includes("token/refresh/")
     ) {
       originalRequest._retry = true;
 
@@ -52,8 +52,7 @@ adminApi.interceptors.response.use(
 
         localStorage.setItem("adminAccess", newAccessToken);
 
-        originalRequest.headers.Authorization =
-          `Bearer ${newAccessToken}`;
+        originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
 
         return adminApi(originalRequest);
       } catch (refreshError) {
@@ -71,7 +70,9 @@ function clearAdminSession() {
   localStorage.removeItem("adminRefresh");
   localStorage.removeItem("adminUser");
 
-  window.location.href = "/admin";
+  if (window.location.pathname !== "/admin/login") {
+    window.location.replace("/admin/login");
+  }
 }
 
 export default adminApi;
