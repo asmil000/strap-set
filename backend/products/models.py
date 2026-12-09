@@ -145,8 +145,7 @@ class ProductVariant(models.Model):
     )
 
     color = models.CharField(
-        max_length=10,
-        choices=COLOR_CHOICES
+        max_length=40
     )
 
     sku = models.CharField(

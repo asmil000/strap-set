@@ -1294,7 +1294,9 @@ function AddProduct({
                         <div className="add-product-field">
                           <label>Colour *</label>
 
-                          <select
+                          <input
+                            type="text"
+                            list="strapset-color-options"
                             value={variant.color}
                             onChange={(e) =>
                               handleVariantChange(
@@ -1303,14 +1305,20 @@ function AddProduct({
                                 e.target.value
                               )
                             }
+                            placeholder="Type or pick colour (e.g. Espresso, Tan)"
+                            maxLength={40}
                             disabled={loading}
-                          >
-                            <option value="">Select Colour</option>
-                            <option value="BLACK">Black</option>
-                            <option value="BROWN">Brown</option>
-                            <option value="TAN">Tan</option>
-                            <option value="OFF WHITE">OFF WHITE</option>
-                          </select>
+                          />
+
+                          <datalist id="strapset-color-options">
+                            <option value="Black" />
+                            <option value="Brown" />
+                            <option value="Tan" />
+                            <option value="Espresso" />
+                            <option value="Cognac" />
+                            <option value="Off White" />
+                            <option value="Slate" />
+                          </datalist>
                         </div>
 
                         <div className="add-product-field">

@@ -1,5 +1,6 @@
 
 import "./Home.css";
+import heroBeltImg from "../../assets/hero1.jpg";
 
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
@@ -243,7 +244,7 @@ function Home({
         <div className="hero-image-container">
           <div className="hero-image-frame">
             <img
-              src="/images/hero-belt.jpg"
+              src={heroBeltImg}
               alt="Premium handcrafted leather belt"
             />
           </div>
