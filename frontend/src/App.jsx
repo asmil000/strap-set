@@ -73,6 +73,19 @@ import Checkout from "./pages/customer/Checkout";
 import MyOrders from "./pages/orders/MyOrders";
 import OrderDetails from "./pages/orders/OrderDetails";
 
+const CUSTOMER_ACCOUNT_PATHS = new Set([
+  "/profile",
+  "/profile/edit",
+  "/profile/change-email",
+  "/profile/verify-email",
+  "/profile/email-changed",
+  "/my-coupons",
+  "/wallet",
+  "/addresses",
+  "/my-orders",
+  "/order-details",
+]);
+
 function RequireCustomerSession({ user }) {
   const hasCustomerSession = Boolean(
     user && localStorage.getItem("access")
@@ -265,6 +278,28 @@ function App() {
 
   const isLoggedIn =
     Boolean(localStorage.getItem("access")) && Boolean(currentUser);
+
+  useEffect(() => {
+    const redirectLoggedOutCustomer = () => {
+      const path = window.location.pathname.replace(/\/+$/, "") || "/";
+      const hasCustomerSession = Boolean(
+        localStorage.getItem("access") && currentUser
+      );
+
+      if (CUSTOMER_ACCOUNT_PATHS.has(path) && !hasCustomerSession) {
+        navigate("/", { replace: true });
+      }
+    };
+
+    window.addEventListener("popstate", redirectLoggedOutCustomer);
+    window.addEventListener("pageshow", redirectLoggedOutCustomer);
+    redirectLoggedOutCustomer();
+
+    return () => {
+      window.removeEventListener("popstate", redirectLoggedOutCustomer);
+      window.removeEventListener("pageshow", redirectLoggedOutCustomer);
+    };
+  }, [currentUser, navigate]);
 
   // SCROLL TO TOP WHEN PAGE CHANGES
   useEffect(() => {
