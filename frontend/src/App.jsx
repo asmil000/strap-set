@@ -903,6 +903,7 @@ function App() {
               onNavigate={setPage}
               onProfile={() => setPage("profile")}
               onSignIn={() => setPage("login")}
+              onLogout={handleLogout}
               onViewProduct={(productId, from = "wishlist") => {
                 setSelectedProductId(productId);
                 setSelectedVariantId(null);
