@@ -580,8 +580,7 @@ function App() {
     localStorage.removeItem("refresh");
     localStorage.removeItem("currentUser");
 
-    navigate("/login", { replace: true });
-    setCurrentUser(null);
+    window.location.replace("/login");
   }
 
   // FORGOT PASSWORD
