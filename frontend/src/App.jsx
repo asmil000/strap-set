@@ -8,6 +8,7 @@ import {
   Routes,
   Route,
   Navigate,
+  Outlet,
   useNavigate,
   useLocation,
 } from "react-router-dom";
@@ -71,6 +72,14 @@ import Checkout from "./pages/customer/Checkout";
 // Orders
 import MyOrders from "./pages/orders/MyOrders";
 import OrderDetails from "./pages/orders/OrderDetails";
+
+function RequireCustomerSession({ user }) {
+  const hasCustomerSession = Boolean(
+    user && localStorage.getItem("access")
+  );
+
+  return hasCustomerSession ? <Outlet /> : <Navigate to="/" replace />;
+}
 
 function App() {
   const navigate = useNavigate();
@@ -538,7 +547,7 @@ function App() {
     localStorage.removeItem("currentUser");
 
     setCurrentUser(null);
-    setPage("login");
+    navigate("/", { replace: true });
   }
 
   // FORGOT PASSWORD
@@ -961,6 +970,7 @@ function App() {
         />
 
         {/* CUSTOMER PROFILE */}
+        <Route element={<RequireCustomerSession user={currentUser} />}>
         <Route
           path="/profile"
           element={
@@ -1075,6 +1085,7 @@ function App() {
             />
           }
         />
+        </Route>
 
         {/* PRODUCT DETAILS */}
         <Route
