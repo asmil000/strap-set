@@ -231,6 +231,22 @@ class ProductVariantSerializer(serializers.ModelSerializer):
 
         return value
 
+    def validate_sku(self, value):
+        value = value.strip()
+        if not value:
+            raise serializers.ValidationError("SKU cannot be empty.")
+
+        duplicates = ProductVariant.objects.filter(sku__iexact=value)
+        if self.instance:
+            duplicates = duplicates.exclude(pk=self.instance.pk)
+        if duplicates.exists():
+            raise serializers.ValidationError(
+                "This SKU is already assigned to another product variant. "
+                "Use a different SKU."
+            )
+
+        return value
+
     def validate_stock(self, value):
 
         if value < 0:

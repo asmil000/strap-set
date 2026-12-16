@@ -62,11 +62,14 @@ const createCroppedImage = (imageSrc, pixelCrop) => {
    EMPTY VARIANT
 ===================================== */
 
+const createVariantSku = () =>
+  `SKU-${Date.now()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+
 const createEmptyVariant = () => ({
   id: null,
   size: "",
   color: "",
-  sku: "",
+  sku: createVariantSku(),
   price: "",
   stock: "",
   is_active: true,
@@ -1334,7 +1337,7 @@ function AddProduct({
                                 e.target.value
                               )
                             }
-                            placeholder="Example: BLK-32"
+                            placeholder="Auto-generated unique SKU"
                             disabled={loading}
                           />
                         </div>
