@@ -293,7 +293,6 @@ function App() {
 
     window.addEventListener("popstate", redirectLoggedOutCustomer);
     window.addEventListener("pageshow", redirectLoggedOutCustomer);
-    redirectLoggedOutCustomer();
 
     return () => {
       window.removeEventListener("popstate", redirectLoggedOutCustomer);
@@ -581,8 +580,8 @@ function App() {
     localStorage.removeItem("refresh");
     localStorage.removeItem("currentUser");
 
-    setCurrentUser(null);
     navigate("/login", { replace: true });
+    setCurrentUser(null);
   }
 
   // FORGOT PASSWORD
